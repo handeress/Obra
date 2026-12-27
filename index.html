@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#f4f1ea">
+<title>Obra</title>
+<script src="uso.js" data-app="obra"></script>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png">
+<style>
+:root{--papel:#f4f1ea;--hoja:#fffdf8;--tinta:#1d1b18;--gris:#6b655b;--linea:#ddd6c8;--acento:#c2410c;--ok:#15803d;--av:#a35a00;--no:#b91c1c;--avF:#fbeccb;--noF:#f9dedb;--okF:#dcefdf;--sobre:#fff}
+html[data-tema=taupe]{--papel:#5a534a;--hoja:#665f55;--tinta:#f4eee4;--gris:#d3c9bb;--linea:#7d7568;--acento:#f7ae7a;--ok:#9adcae;--av:#f5cf7e;--no:#f7aca2;--avF:#6e5f3e;--noF:#744b45;--okF:#4f6651;--sobre:#2b2620}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--papel);color:var(--tinta);-webkit-tap-highlight-color:transparent}
+button,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:4px;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top))}
+header h1{flex:1;min-width:0;margin:0;font-size:20px;line-height:1.15;padding:0 6px}
+.ic{width:44px;height:44px;display:grid;place-items:center;flex:none}
+main{max-width:720px;margin:0 auto;padding:12px 14px 120px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--hoja);border-top:1px solid var(--linea);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:144px;min-height:58px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;color:var(--gris);position:relative}
+nav button.on{color:var(--acento);font-weight:700}
+nav b{position:absolute;top:4px;left:calc(50% + 8px);min-width:19px;height:19px;border-radius:10px;padding:0 5px;background:var(--acento);color:var(--sobre);font-size:12px;line-height:19px;text-align:center}
+h2{font-size:17px;margin:22px 0 4px}h2 span{font-weight:400;color:var(--gris)}main>h2:first-child{margin-top:2px}
+.nota{color:var(--gris);font-size:14px;margin:0 0 8px}
+.gr{font-size:20px;border-bottom:2px solid var(--tinta);padding-bottom:6px;margin-bottom:0}.fz{font-size:15px;color:var(--gris);margin:14px 0 0}.fr em{display:block;font-style:normal;font-weight:400;font-size:14px;color:var(--no)}
+.espera{display:block;width:100%;background:var(--tinta);color:var(--papel);padding:14px 16px;border-radius:6px;font-size:18px;font-weight:700}
+.espera small{display:block;font-weight:400;font-size:14px;margin-top:2px;opacity:.85}
+.fr{display:grid;grid-template-columns:14px minmax(0,1fr) auto 18px;gap:10px;align-items:center;width:100%;min-height:52px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.luz{width:14px;height:14px;border-radius:50%}.luz.v{background:var(--ok)}.luz.a{background:#e0a100}.luz.r{background:var(--no)}.luz.g{border:2px solid var(--gris)}
+.fr .n{font-weight:600}.fr small{color:var(--gris);font-size:14px;white-space:nowrap}.fr svg{width:18px;height:18px;color:var(--gris)}
+.ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--gris);margin:4px 0 2px}.ley span{display:flex;gap:6px;align-items:center}.ley .luz{width:10px;height:10px}
+.p{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;border-bottom:1px solid var(--linea);padding:4px 0}
+.p .ch{width:44px;height:48px;display:grid;place-items:center}
+.ch i{width:28px;height:28px;border-radius:50%;border:2px solid var(--gris);display:grid;place-items:center;color:var(--sobre)}
+.ch i svg{width:18px;height:18px;stroke-width:3;visibility:hidden}.hecho .ch i{background:var(--ok);border-color:var(--ok)}.hecho .ch i svg{visibility:visible}
+.fren .ch i{border-style:dashed}
+.p .t{min-height:48px;padding:9px 0;width:100%}.p .t small{display:block;color:var(--gris);font-size:14px;margin-top:2px}.p .t .f{color:var(--no)}.p .t .m{color:var(--av)}.hecho .t{color:var(--gris)}
+.caja{background:var(--hoja);border:1px solid var(--linea);border-radius:6px;padding:14px;margin:0 0 12px}
+.caja h3{margin:0 0 4px;font-size:17px}.caja p{margin:0 0 10px;white-space:pre-line}.caja .de{font-size:14px;color:var(--gris)}
+.corta{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mas{color:var(--acento);font-weight:600;min-height:40px;font-size:15px}
+.bts{display:flex;flex-wrap:wrap;gap:8px}.b{min-height:46px;padding:0 16px;border-radius:6px;border:1px solid var(--gris);font-weight:600;flex:1;text-align:center;white-space:nowrap}.b.pri{background:var(--acento);border-color:var(--acento);color:var(--sobre)}
+.ej{background:var(--avF);color:var(--tinta);padding:10px 12px;border-radius:6px;font-size:14px;margin:0 0 12px}
+.freno{background:var(--noF);padding:12px 14px;border-radius:6px;margin-bottom:14px}.freno b{display:block}
+.lin{list-style:none;margin:0;padding:0}.lin li{display:flex;gap:10px;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--linea)}.lin small{color:var(--gris);font-size:14px}.lin .r{text-align:right;white-space:nowrap;font-size:14px}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding:12px 0}
+textarea{width:100%;background:var(--hoja);border:1px solid var(--gris);border-radius:6px;padding:12px;min-height:80px;margin-bottom:8px}
+#aviso{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:var(--tinta);color:var(--papel);border-radius:6px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;z-index:8;min-height:52px}
+#aviso[hidden],#velo[hidden]{display:none}#aviso span{flex:1}#aviso button{min-height:44px;padding:0 14px;font-weight:700;text-decoration:underline}
+#velo{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+#velo>div{background:var(--papel);width:100%;max-width:560px;border-radius:12px 12px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}#velo h3{margin:0 0 6px;font-size:19px}#velo p{margin:0 0 14px}
+
+.punto{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--papel);box-sizing:content-box}.punto.pend{background:#e0a100}.punto.err{background:var(--no)}header .ic{position:relative}
+.p .t{cursor:pointer}.lin button.pl{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:36px}.lin button.pl>span:first-child{text-decoration:underline;text-underline-offset:3px}
+.fijo{position:sticky;top:0;background:var(--noF);color:var(--tinta);padding:10px 14px;font-size:14px;z-index:7;display:block;width:100%}
+.inst{display:flex;align-items:center;gap:10px;background:var(--hoja);border-bottom:1px solid var(--linea);padding:8px 14px}.inst span{flex:1}
+input[type=text],input[type=password],input[type=search]{font:inherit;color:inherit;width:100%;background:var(--hoja);border:1px solid var(--gris);border-radius:6px;padding:0 12px;min-height:48px}
+.agr{display:flex;gap:8px;margin:14px 0}.agr input{flex:1;min-width:0}.agr .b{flex:none}
+.fot{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.fot img{width:72px;height:72px;object-fit:cover;border-radius:4px}
+#ver{position:fixed;inset:0;z-index:10;background:#fff;display:flex;flex-direction:column}#ver[hidden]{display:none}#ver .bar{display:flex;align-items:center;gap:6px;background:var(--papel);color:var(--tinta);padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top))}#ver .bar span{flex:1;font-weight:600;font-size:15px}
+#ver .lz{flex:1;overflow:hidden;touch-action:none;position:relative}#ver img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}#ver .cg{padding:24px;color:#333;position:absolute}
+@media(min-width:900px){main{max-width:860px}}
+@media(prefers-reduced-motion:no-preference){.p.recien{animation:rec 1.2s}@keyframes rec{0%{background:var(--okF)}100%{background:transparent}}}
+</style>
+</head><body>
+<div id="alSync"></div><header id="cab"></header><div id="inst"></div><main id="m"></main><nav id="nav"></nav><div id="aviso" role="status" hidden></div><div id="velo" hidden></div><div id="ver" hidden></div>
+<script>
+const VERSION='1.0',OBRA='suesca',REPO='handeress/Bitacora-datos',demo=/[?&]demo/.test(location.search);
+const I={ini:'<path d="M4 11l8-7 8 7v9H4z"/>',tal:'<path d="M3 18l11-11 4 4L7 22H3zM14 7l3-3 4 4-3 3"/>',com:'<path d="M3 4h3l2 11h10l3-8H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',car:'<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',obr:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3M10 8v5M14 8v5"/>',at:'<path d="M15 5l-7 7 7 7"/>',sg:'<path d="M9 6l6 6-6 6"/>',ok:'<path d="M5 13l4 4L19 7"/>',lup:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',aju:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=q=>document.querySelector(q),plata=n=>'$'+n.toLocaleString('es-CO'),norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const cuando=t=>new Date(t).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),dia=f=>f?f.slice(8,10)+'/'+f.slice(5,7):'';
+const EN_OBRA=['obra','medir','definir en obra'],etq=p=>({definir:'Definir',medir:'Medir en obra',taller:'Taller','definir en obra':'Definir en obra',obra:'Obra',oficina:'Oficina'}[p.etapa]);
+
+/* ---------- Guardado en el aparato ---------- */
+let DB=null;const mem={};
+const abrir=()=>new Promise(r=>{try{const q=indexedDB.open('obra',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{DB=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
+const tx=(m,f)=>new Promise((r,j)=>{const t=DB.transaction('kv',m),q=f(t.objectStore('kv'));t.oncomplete=()=>r(q&&q.result);t.onerror=t.onabort=()=>j(t.error)});
+const lee=async k=>DB&&!demo?tx('readonly',s=>s.get(k)):mem[k];
+const pon=async(k,v)=>DB&&!demo?tx('readwrite',s=>v===undefined?s.delete(k):s.put(v,k)):(mem[k]=v);
+
+/* ---------- Estado ----------
+   B: lo último que armó GitHub (obra/vista). M: mis marcas de este aparato. D: B con mis marcas que aún no están en la base. */
+let B=null,M=[],D=null;const S={vista:'inicio',est:'ok',msj:'',ultima:0,dif:{}};window.S=S;
+let eq='';try{eq=localStorage.getItem('uso_equipo')||localStorage.getItem('obra_equipo')||'';if(!eq){eq='eq-'+Math.random().toString(36).slice(2,8);localStorage.setItem('obra_equipo',eq)}}catch(e){eq='eq-x'}
+const ahoraL=()=>{const d=new Date(Date.now()-5*36e5);return d.toISOString().slice(0,23)};   // hora de Bogotá
+let ult=0;const nid=()=>{let n=Date.now();if(n<=ult)n=ult+1;ult=n;return'm'+n.toString(36)+Math.random().toString(36).slice(2,6)};
+const listo=p=>p.estado=='hecho'||p.estado=='no va',abiertas=p=>(p.claude||[]).filter(c=>!c.atendida);
+const busca=(d,id)=>{for(const a of d.actividades)for(const p of a.pasos)if(p.id==id)return{a,p};return{}};
+/* Misma regla que herramientas/obra.py: solo para verlo de una mientras GitHub lo pasa a la base. */
+function aplica(d,m){const V=d.cargue,C=d.compras.items;
+ if(m.tipo=='estado'){const{a,p}=busca(d,m.paso);if(!p)return;p.estado=m.estado;if(listo(p))delete p.pedido;const k='t-'+p.id,i=V.findIndex(x=>x.id==k);
+  if(m.cargue&&i<0)V.unshift({id:k,que:p.que,origen:'Taller',detalle:a.frente,estado:'por subir'});else if(m.estado!='hecho'&&i>=0&&V[i].estado=='por subir')V.splice(i,1)}
+ else if(m.tipo=='responder'){const{p}=busca(d,m.paso);if(!p)return;(p.claude=p.claude||[]).push({id:m.id,fecha:m.t,texto:m.texto,fotos:m.fotos,estado:p.estado});p.estado='pendiente'}
+ else if(m.tipo=='nota'){const a=d.actividades.find(a=>a.id==m.act);if(a)(a.notas=a.notas||[]).push({id:m.id,fecha:m.t,texto:m.texto,fotos:m.fotos})}
+ else if(m.tipo=='quitar'){for(const a of d.actividades){a.notas=(a.notas||[]).filter(n=>n.id!=m.ref);for(const p of a.pasos)for(const c of p.claude||[])if(c.id==m.ref){p.estado=c.estado;p.claude=p.claude.filter(x=>x!==c)}}}
+ else if(m.tipo=='pedir'){const{p}=busca(d,m.paso);if(p)m.on?p.pedido=m.t:delete p.pedido}
+ else if(m.tipo=='compra'){const x=C.find(x=>x.id==m.ref);if(!x)return;x.estado=m.estado;const k='c-'+x.id,i=V.findIndex(v=>v.id==k);
+  if(m.estado=='comprado'&&m.destino=='cargue'&&i<0)V.unshift({id:k,que:x.que,origen:'Compras',detalle:x.grupo||'',estado:'por subir'});else if(m.estado!='comprado'&&i>=0&&V[i].estado=='por subir')V.splice(i,1)}
+ else if(m.tipo=='compranueva')C.push({id:m.id,que:m.que,grupo:'Agregado por ti',estado:'falta'});
+ else if(m.tipo=='cargue'){const x=V.find(x=>x.id==m.ref);if(x)x.estado=m.estado}
+ else if(m.tipo=='carguenueva')V.push({id:m.id,que:m.que,origen:'Herramienta y otros',estado:'por subir'});
+ else if(m.tipo=='viaje')for(const x of V)if(x.estado=='subido')x.estado='en obra'}
+function armar(){if(!B)return;D=JSON.parse(JSON.stringify(B));const ya=new Set(B.aplicadas);for(const m of M)if(!ya.has(m.id)){try{aplica(D,m)}catch(e){console.error(e)}}}
+async function marca(tipo,x){const m={id:nid(),t:ahoraL(),equipo:eq,obra:OBRA,tipo,...x};M.push(m);armar();pintar();
+ try{await pon('marcas',M)}catch(e){aviso('El celular no dejó guardar: revisa el espacio libre')}
+ S.sucio=true;ponEst();programar();return m}
+
+/* ---------- GitHub ---------- */
+let tok='',sha,etag='',tSub=0,subiendo=false;
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const api=(r,o={})=>fetch(`https://api.github.com/repos/${REPO}/contents/${r}`,{method:o.method||'GET',body:o.body,cache:'no-store',keepalive:!!(o.body&&o.body.length<6e4),headers:{Authorization:'Bearer '+tok,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.etag?{'If-None-Match':o.etag}:{})}});
+const falla=r=>{const e=new Error(r.status==401?'La llave no sirve o venció':r.status==403||r.status==404?'La llave no tiene permiso sobre los datos':'GitHub respondió '+r.status);e.llave=r.status==401;return e};
+const llaveBit=()=>new Promise(res=>{try{const r=indexedDB.open('bitacora');r.onupgradeneeded=()=>{try{r.transaction.abort()}catch(e){}res('')};r.onerror=()=>res('');r.onsuccess=()=>{const d=r.result;try{if(!d.objectStoreNames.contains('meta')){d.close();return res('')}const g=d.transaction('meta').objectStore('meta').get('token');g.onsuccess=()=>{d.close();res(g.result&&g.result.v||'')};g.onerror=()=>{d.close();res('')}}catch(e){d.close();res('')}}}catch(e){res('')}});
+const mio=()=>'obra/app/'+ahoraL().slice(0,7)+'-'+eq+'.json';
+/* Sube mis marcas agrupadas: 20 s después de la primera, o de una al salir. Cada aparato escribe solo su archivo. */
+function programar(){if(demo||tSub)return;tSub=setTimeout(()=>{tSub=0;subir()},20000)}
+async function subir(){if(demo||!tok||subiendo)return;const nue=M.filter(m=>!m.sub);if(!nue.length)return;clearTimeout(tSub);tSub=0;subiendo=true;
+ try{for(const m of nue)for(const f of m.fotos||[]){const b=await lee('foto:'+f);if(!b)continue;const cu=JSON.stringify({message:'Obra: foto',content:b64(new Uint8Array(await b.arrayBuffer()))});let r;for(let i=0;i<5;i++){r=await api(f,{method:'PUT',body:cu});if(r.status!=409)break;await new Promise(z=>setTimeout(z,1500*(i+1)))}if(!r.ok&&r.status!=422)throw falla(r);await pon('foto:'+f,undefined)}
+  const ruta=mio();for(let i=0;;i++){let ot=[];const g=await api(ruta+'?_='+Date.now());sha=undefined;if(g.ok){const j=await g.json();sha=j.sha;ot=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))).marcas}else if(g.status!=404)throw falla(g);
+   const ids=new Set(ot.map(m=>m.id)),env=M.filter(m=>!m.sub),todo=ot.concat(env.filter(m=>!ids.has(m.id)));
+   const r=await api(ruta,{method:'PUT',body:JSON.stringify({message:'Obra: marcas de Andrés',sha,content:b64(new TextEncoder().encode(JSON.stringify({version:VERSION,equipo:eq,marcas:todo},null,1)))})});
+   if((r.status==409||r.status==422)&&i<4){await new Promise(z=>setTimeout(z,1500*(i+1)));continue}if(!r.ok)throw falla(r);
+   for(const m of env)m.sub=1;await pon('marcas',M);break}
+  bien();setTimeout(traer,25000);setTimeout(traer,50000)}catch(e){mal(e)}finally{subiendo=false}if(S.est!='err'&&M.some(m=>!m.sub))programar()}
+async function traer(){if(demo||!tok||!navigator.onLine)return;try{const r=await api(`obra/vista/${OBRA}.json`,{raw:1,etag});if(r.status==304)return bien();if(!r.ok)throw falla(r);const j=await r.json();etag=r.headers.get('ETag')||'';
+  if(B&&j.generado<B.generado)return bien();B=j;await pon('vista',B);
+  const ya=new Set(B.aplicadas),lim=Date.now()-30*864e5,n=M.length;M=M.filter(m=>!ya.has(m.id)||!m.sub);if(M.length!=n)await pon('marcas',M);armar();bien();suave()}catch(e){mal(e)}}
+function bien(){S.est='ok';S.msj='';S.ultima=Date.now();S.desde=0;ls('obra_ok',S.ultima);ponEst()}
+function mal(e){if(!navigator.onLine||e instanceof TypeError){S.est='sin';S.msj='Sin señal';return ponEst()}S.est='err';S.msj=e.message;S.llave=e.llave;S.desde=S.desde||Date.now();ponEst()}
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+async function sincronizar(){if(demo)return;if(!tok)tok=await lee('llave')||await llaveBit();if(!tok){S.est='err';S.msj='Falta la llave';S.llave=true;S.desde=1;return ponEst()}await subir();await traer()}
+function ponEst(){const p=$('.punto');if(p)p.className='punto '+(S.est=='err'?'err':M.some(m=>!m.sub)||S.est=='sin'?'pend':'');const al=S.est=='err'&&(S.llave||Date.now()-S.desde>36e5);$('#alSync').innerHTML=al?`<button class="fijo" data-ir="aju" data-uso="Aviso sin sincronizar">No está subiendo: ${E(S.msj)}. Lo que marcaste sigue guardado aquí. Toca para arreglarlo.</button>`:''}
+
+/* ---------- Reglas: qué está frenado ---------- */
+function freno(a,p){if(listo(p))return null;if(p.estado=='por revisar')return'Falta que apruebes mi propuesta';if(p.estado=='espera a Andrés')return'Falta un dato tuyo';
+ if(abiertas(p).length)return'Claude debe aplicar lo que respondiste';if(a.condicion&&p.etapa!='definir'&&p.etapa!='oficina')return'Solo '+a.condicion.replace(/^solo /i,'');
+ const an=p.etapa=='taller'?['definir','medir']:p.etapa=='obra'?['definir','taller']:[],x=a.pasos.find(q=>q!==p&&an.includes(q.etapa)&&!listo(q));
+ if(x)return(x.etapa=='taller'?'Falta del taller: ':x.etapa=='medir'?'Falta medir: ':'Falta definir: ')+x.que;
+ if(p.etapa=='taller'){const t=(D.planos[a.elemento]||[]).find(t=>t.mal&&t.tipo=='corte');if(t)return'Plano por corregir: '+t.titulo+' '+t.version}return null}
+const frenoC=c=>{for(const i of c.depende||[]){const{p}=busca(D,i);if(p&&!listo(p))return'Falta definir: '+p.que}const t=(D.planos[c.elemento]||[]).find(t=>t.mal&&t.id==c.plano);return t?'Plano por corregir: '+t.titulo:null};
+const todos=f=>D.actividades.flatMap(a=>a.pasos.filter(f).map(p=>({a,p}))),esperan=()=>todos(p=>/^(por revisar|espera a Andrés)$/.test(p.estado));
+const debe=()=>{const L=todos(p=>!listo(p)&&(abiertas(p).length||p.pedido||(['definir','oficina'].includes(p.etapa)&&p.estado=='pendiente'))).map(x=>({...x,n:abiertas(x.p).length?0:x.p.pedido?1:2}));
+ for(const a of D.actividades)for(const n of a.notas||[])if(!n.atendida)L.push({a,nota:n,n:0});return L.sort((x,y)=>x.n-y.n)};
+function luz(as){const ps=as.flatMap(a=>a.pasos.filter(p=>!listo(p)&&(p.etapa=='taller'||EN_OBRA.includes(p.etapa))).map(p=>freno(a,p))),n=ps.filter(x=>!x).length,me=as.flatMap(a=>a.pasos).filter(p=>/por revisar|espera/.test(p.estado)).length;
+ return[!ps.length?'g':!n?'r':n<ps.length?'a':'v',ps.length?`${n} de ${ps.length}`:'Sin trabajo',me]}
+
+/* ---------- Pantallas ---------- */
+let recien='';
+const fila=({a,p},nom)=>{const f=freno(a,p),m=!f&&!listo(p)&&p.etapa=='obra'&&a.pasos.find(q=>['medir','definir en obra'].includes(q.etapa)&&!listo(q));
+ return`<div class="p ${listo(p)?'hecho':f?'fren':''} ${recien==p.id?'recien':''}"><button class="ch" aria-label="${listo(p)?'Quitar hecho':'Marcar hecho'}" data-ch="${p.id}"><i>${ic('ok')}</i></button><button class="t" data-ir="act:${a.id}" data-uso="Abrir ficha">${E(p.que)}${nom?`<small>${E(nom)}</small>`:''}${p.estado=='no va'?'<small>No va</small>':f?`<small class="f">${E(f)}</small>`:m?`<small class="m">Allá, primero: ${E(m.que)}</small>`:''}</button></div>`};
+function dos(l,g){const si=l.filter(x=>!listo(x.p)&&!freno(x.a,x.p)),no=l.filter(x=>!listo(x.p)&&freno(x.a,x.p)),he=l.filter(x=>listo(x.p));
+ const s=(t,l)=>l.length?`<h2 class="gr">${t} <span>${l.length}</span></h2>`+[...new Set(l.map(x=>x.a.frente))].map(f=>`<h3 class="fz">${E(f)}</h3>`+l.filter(x=>x.a.frente==f).map(x=>fila(x,g(x))).join('')).join(''):'';return s('Se puede hacer ya',si)+s('Frenado',no)+s('Hecho',he)}
+const agregar=(k,t)=>`<div class="agr"><input type="text" id="nuevo" placeholder="${t}" aria-label="${t}" autocomplete="off"><button class="b" data-agr="${k}">Agregar</button></div>`;
+const notas=l=>l.map(n=>`<li><span>${E(n.texto||'Foto')}${(n.fotos||[]).length?`<br><small>${n.fotos.length} foto${n.fotos.length>1?'s':''}</small>`:''}${n.atendida?`<br><small>Hecho: ${E(n.hecho)}</small>`:''}</span><span class="r"><small>${dia(n.fecha)}<br>${n.atendida?'Atendida':'Para Claude'}</small></span></li>`).join('');
+const VI={
+ini(){const n=esperan(),fr=[...new Set(D.actividades.map(a=>a.frente))],r=n.filter(x=>x.p.estado=='por revisar').length,d=debe(),o={r:0,a:1,v:2,g:3},L=fr.map(f=>[f,luz(D.actividades.filter(a=>a.frente==f))]).sort((x,y)=>o[x[1][0]]-o[y[1][0]]);
+ const q=n.length-r;return[D.nombre,`${n.length?`<button class="espera" data-ir="dec">${n.length==1?'1 cosa te espera':n.length+' cosas te esperan'}<small>${[r&&(r==1?'1 propuesta mía por aprobar':r+' propuestas mías por aprobar'),q&&(q==1?'1 dato que solo tienes tú':q+' datos que solo tienes tú')].filter(Boolean).join(', ')}</small></button>`:''}
+ <button class="fr" style="grid-template-columns:minmax(0,1fr) auto 18px" data-ir="cla"><span class="n">Claude debe</span><small>${d.length} cosas</small>${ic('sg')}</button>
+ <h2>Frentes de la obra</h2><div class="ley"><span><i class="luz r"></i>Todo frenado</span><span><i class="luz a"></i>Algo frenado</span><span><i class="luz v"></i>Nada frenado</span></div><p class="nota">El número es lo que ya se puede hacer.</p>
+ ${L.map(([f,l])=>`<button class="fr" data-ir="fr:${E(f)}" data-uso="Abrir frente"><i class="luz ${l[0]}"></i><span class="n">${E(f)}${l[2]?`<em>${l[2]==1?'1 cosa te espera':l[2]+' cosas te esperan'}</em>`:''}</span><small>${l[1]}</small>${ic('sg')}</button>`).join('')}`]},
+dec(){const n=esperan();return['Te esperan',n.length?n.map(({a,p})=>{const r=p.estado=='por revisar',x=p.detalle||'';return`<div class="caja"><h3>${E(p.que)}</h3><p class="de">${E(a.frente)}. ${r?'Propuesta mía por aprobar.':'Necesito un dato tuyo.'}</p><p class="${x.length>170?'corta':''}">${E(x)}</p>${x.length>170?'<button class="mas" data-mas>Leer todo</button>':''}<div class="bts">${r?`<button class="b pri" data-apr="${p.id}">Aprobar</button><button class="b" data-resp="${p.id}">Corregir</button>`:`<button class="b pri" data-resp="${p.id}">Responder</button>`}<button class="b" data-ir="act:${a.id}">Ver ficha</button></div></div>`}).join(''):'<p class="nota">Nada te espera.</p>']},
+cla(){return['Claude debe',`<p class="nota">Se resuelve en el chat. Con "Pedir" queda de primero.</p>`+debe().map(({a,p,nota,n})=>`<div class="p" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><button class="t" data-ir="act:${a.id}">${E(nota?nota.texto||'Foto':p.que)}<small>${E(a.frente)}${nota?'. Nota tuya':n==0?'. Aplicar tu respuesta':''}</small></button>${n?`<button class="b" style="flex:none" data-pide="${p.id}">${p.pedido?'Pedido':'Pedir'}</button>`:''}</div>`).join('')]},
+fr(f){return[f,D.actividades.filter(a=>a.frente==f).map(a=>`<h2>${E(a.nombre)}</h2>`+a.pasos.map(p=>fila({a,p},etq(p))).join('')).join('')]},
+tal(){return['Taller',dos(todos(p=>p.etapa=='taller'),x=>'')]},
+obr(){return['En obra',dos(todos(p=>EN_OBRA.includes(p.etapa)),x=>x.p.etapa=='obra'?'':etq(x.p))]},
+com(){const C=D.compras.items,f=C.filter(c=>c.estado=='falta'||c.estado=='pedido'),h=C.filter(c=>c.estado=='comprado'),con=f.filter(c=>c.precio),t=con.reduce((s,c)=>s+c.precio,0);
+ const fc=c=>{const x=c.estado!='comprado'&&frenoC(c);return`<div class="p ${c.estado=='comprado'?'hecho':x?'fren':''}"><button class="ch" aria-label="Marcar comprado" data-com="${E(c.id)}"><i>${ic('ok')}</i></button><button class="t" data-comi="${E(c.id)}" data-uso="Ver compra">${E(c.que)}${c.estado=='pedido'?'<small class="m">Pedido</small>':''}${c.precio?`<small>${plata(c.precio)}. ${E(c.fuente)}</small>`:''}${x?`<small class="f">${E(x)}</small>`:''}</button></div>`};
+ const g=(l,k)=>[...new Set(l.map(c=>c.grupo))].map(n=>`<h3 class="fz">${E(n)}</h3>`+l.filter(c=>c.grupo==n).map(fc).join('')).join('');const si=f.filter(c=>!frenoC(c)),no=f.filter(c=>frenoC(c));
+ return['Compras',`${D.compras.nota?`<p class="ej">${E(D.compras.nota)}</p>`:''}${agregar('compranueva','Algo por comprar')}${si.length?`<h2 class="gr">Se puede comprar <span>${si.length}</span></h2>${g(si)}`:''}${no.length?`<h2 class="gr">Frenado <span>${no.length}</span></h2>${g(no)}`:''}<div class="tot"><span>${con.length} con precio, de ${f.length}</span><span>${plata(t)}</span></div>${h.length?`<h2 class="gr">Comprado <span>${h.length}</span></h2>${g(h)}`:''}`]},
+car(){const V=D.cargue.filter(v=>v.estado!='quitado'&&v.estado!='en obra'),f=V.filter(v=>v.estado=='por subir').length,s=V.length-f;
+ return['Cargue',`${V.length?`<h2>${f?`Faltan ${f} de ${V.length} por subir`:'Todo está subido'}</h2>`:'<p class="nota">Aquí llega solo lo que marques hecho en Taller y lo comprado que va en el viaje.</p>'}${agregar('carguenueva','Herramienta u otra cosa')}`+[...new Set(V.map(v=>v.origen))].map(o=>`<h3 class="fz">${E(o)}</h3>`+V.filter(v=>v.origen==o).map(v=>`<div class="p ${v.estado=='subido'?'hecho':''}"><button class="ch" aria-label="Marcar subido" data-car="${E(v.id)}"><i>${ic('ok')}</i></button><button class="t" data-cari="${E(v.id)}" data-uso="Ver cargue">${E(v.que)}${v.detalle?`<small>${E(v.detalle)}</small>`:''}</button></div>`).join('')).join('')+(s?`<div class="bts" style="margin-top:18px"><button class="b pri" data-viaje>Llegó a la obra (${s})</button></div>`:'')]},
+act(id){const a=D.actividades.find(x=>x.id==id);if(!a)return['Ficha','<p class="nota">Esta actividad ya no está en la base.</p>'];const fz=a.pasos.map(p=>[p,freno(a,p)]).filter(x=>x[1]&&['taller','obra'].includes(x[0].etapa)),pl=D.planos[a.elemento]||[],de=D.decisiones[a.elemento]||[],co=D.compras.items.filter(c=>c.elemento==a.elemento&&/falta|pedido/.test(c.estado)),an=pila[pila.length-1].t,no=(a.notas||[]).concat(a.pasos.flatMap(p=>p.claude||[]));
+ return[D.elementos[a.elemento],`<h2>${E(a.nombre)}</h2>${a.adicional?`<p class="nota">Adicional. ${E(a.adicional.nota)}</p>`:''}${fz.length?`<div class="freno"><b>Frenado para ${[...new Set(fz.map(x=>x[0].etapa=='taller'?'cortar':'obra'))].join(' y para ')}</b>${E(fz[0][1])}</div>`:''}
+ <h2>Pasos</h2>${a.pasos.map(p=>fila({a,p},etq(p))+(p.detalle?`<p class="nota ${p.detalle.length>170?'corta':''}" style="margin:6px 0 6px 50px">${E(p.detalle)}</p>${p.detalle.length>170?'<button class="mas" style="margin-left:50px" data-mas>Leer todo</button>':''}`:'')).join('')}
+ ${pl.length?`<h2>Planos <span>${pl.length}</span></h2><ul class="lin">${pl.map(t=>`<li style="display:block"><button class="pl" data-plano="${E(t.id)}" data-uso="Abrir plano"><span>${E(t.titulo)} ${E(t.version)}</span><span class="r">${t.mal?'Por corregir':t.estado=='aprobado'?'Aprobado':'Sin aprobar'}</span></button>${t.mal?`<small style="color:var(--no)">${E(t.mal)}</small>`:''}</li>`).join('')}</ul>`:''}
+ ${co.length?`<h2>Por comprar <span>${co.length}</span></h2><ul class="lin">${co.map(c=>`<li><span>${E(c.que)}</span></li>`).join('')}</ul>`:''}
+ ${de.length?`<h2>Decisiones vigentes <span>${de.length}</span></h2><ul class="lin">${de.slice(0,an?999:4).map(x=>`<li><span>${E(x.d)}<br><small>${E(x.v)}</small></span><span class="r"><small>${E(x.f)}<br>${dia(x.s)}</small></span></li>`).join('')}</ul>${de.length>4&&!an?`<button class="mas" data-todas>Ver las ${de.length}</button>`:''}`:''}
+ <h2>Notas para Claude</h2>${no.length?`<ul class="lin">${notas(no)}</ul>`:''}<div class="bts" style="margin-top:10px"><button class="b" data-notaA="${a.id}" data-uso="Nueva nota">Escribir nota o foto</button></div>`]},
+bus(){return['Buscar',`<input type="search" id="q" placeholder="Actividad, paso o elemento" aria-label="Buscar" autocomplete="off"><div id="res"></div>`]},
+aju(){const f=M.filter(m=>!m.sub).length,u=+ls('obra_ok')||0;return['Ajustes',`<h2>Sincronización</h2><ul class="lin"><li><span>Estado</span><span class="r">${demo?'Prueba, no guarda':S.est=='err'?E(S.msj):S.est=='sin'?'Sin señal':'Bien'}</span></li><li><span>Marcas por subir</span><span class="r">${f}</span></li><li><span>Marcas entrando a la base</span><span class="r">${M.length-f}</span></li><li><span>Última conexión</span><span class="r">${u?cuando(u):'Nunca'}</span></li><li><span>Datos armados</span><span class="r">${B?cuando(B.generado):'-'}</span></li></ul><div class="bts" style="margin:12px 0"><button class="b pri" data-sync>Sincronizar ahora</button></div>
+ <h2>Llave</h2><p class="nota">Usa la misma de la Bitácora. Solo pégala si aquí dice que falta o que no sirve.</p><div class="agr"><input type="password" id="llave" aria-label="Llave de GitHub" autocomplete="off"><button class="b" data-llave>Guardar</button></div>
+ <h2>Tono</h2><div class="bts"><button class="b" data-tono="">Claro</button><button class="b" data-tono="taupe">Taupe</button></div><p class="nota" style="margin-top:24px">Obra ${VERSION}</p>`]}};
+const NOM={ini:'inicio',dec:'esperan',cla:'claude',fr:'frente',tal:'taller',obr:'obra',com:'compras',car:'cargue',act:'ficha',bus:'buscar',aju:'ajustes'};
+
+/* ---------- Navegación: subpágina → pestaña → Inicio → cerrar ---------- */
+let pila=[{v:'ini'}],hist=0,salto=false;const cur=()=>pila[pila.length-1];
+function syncHist(){const n=pila.length-1;if(n>hist){while(hist<n){hist++;history.pushState({n:hist},'')}}else if(n<hist){salto=true;history.go(n-hist);hist=n}}
+addEventListener('popstate',e=>{if(salto){salto=false;return}if(!$('#ver').hidden){cierraVer();history.pushState({n:hist},'');return}if(!$('#velo').hidden){cierra();history.pushState({n:hist},'');return}const n=(e.state&&e.state.n)||0;hist=n;pila=pila.slice(0,n+1);pintar();scrollTo(0,cur().y||0)});
+const ir=x=>{const i=x.indexOf(':'),n=i<0?{v:x}:{v:x.slice(0,i),id:x.slice(i+1)};cur().y=scrollY;if(cur().v==n.v&&cur().id==n.id)return;pila.push(n);pintar();scrollTo(0,0);if(n.v=='bus')$('#q').focus()};
+function pintar(){if(!D){$('#cab').innerHTML='<h1>Obra</h1>'+(S.est=='err'?`<button class="ic" data-ir="aju" aria-label="Ajustes">${ic('aju')}</button>`:'');if(cur().v=='aju'){B=null;const[t,h]=VI.aju();$('#m').innerHTML=h}else $('#m').innerHTML=`<p class="nota">${S.est=='sin'?'Sin señal. La primera vez hay que abrirla con internet.':S.est=='err'?E(S.msj)+'. Ábrelo en Ajustes, arriba a la derecha.':'Cargando los datos de la obra…'}</p>`;$('#nav').innerHTML='';return}
+ const c=cur(),[t,h]=VI[c.v](c.id),b=(pila[1]&&['tal','com','car','obr'].includes(pila[1].v))?pila[1].v:'ini';S.vista=NOM[c.v];
+ $('#cab').innerHTML=`${pila.length>1?`<button class="ic" data-at aria-label="Atrás">${ic('at')}</button>`:''}<h1>${E(t)}</h1>${c.v=='bus'?'':`<button class="ic" data-ir="bus" aria-label="Buscar">${ic('lup')}</button>`}<button class="ic" data-ir="aju" aria-label="Ajustes">${ic('aju')}<i class="punto"></i></button>`;
+ $('#m').innerHTML=h;const n=esperan().length,s=D.cargue.filter(v=>v.estado=='por subir').length;
+ $('#nav').innerHTML=[['ini','Inicio',n],['tal','Taller'],['com','Compras'],['car','Cargue',s],['obr','En obra']].map(([v,x,k])=>`<button data-tab="${v}" class="${b==v?'on':''}">${ic(v)}${x}${k?`<b>${k}</b>`:''}</button>`).join('');ponEst();syncHist();ls('obra_lugar',JSON.stringify({t:Date.now(),pila:pila.map(x=>({v:x.v,id:x.id}))}))}
+let pend=false;const ocupado=()=>!$('#velo').hidden||!$('#ver').hidden||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName);
+function suave(){if(ocupado()){pend=true;return}pend=false;const y=scrollY;pintar();scrollTo(0,y)}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend)suave()},300));
+
+let tm;function aviso(t,d){const a=$('#aviso');a.innerHTML=`<span>${E(t)}</span>${d?'<button data-uso="Deshacer">Deshacer</button>':''}`;a.hidden=false;clearTimeout(tm);tm=setTimeout(()=>a.hidden=true,7000);if(d)a.querySelector('button').onclick=e=>{e.stopPropagation();a.hidden=true;d()}}
+function velo(h){const v=$('#velo');v.innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;v.hidden=false}
+const cierra=()=>{$('#velo').hidden=true;$('#velo').innerHTML='';fotos=[];if(pend)suave()};
+
+/* ---------- Acciones ---------- */
+async function estado(a,p,x,txt){const e=p.estado,id=p.id,b=new Set(todos(q=>!listo(q)).filter(z=>freno(z.a,z.p)).map(z=>z.p.id)),yaC=D.cargue.some(v=>v.id=='t-'+id);
+ const va=x.estado=='hecho'&&p.etapa=='taller'&&!/medir|revisar|buscar|contar|cotizar|probar/i.test(p.que)&&!yaC;recien=id;await marca('estado',{paso:id,...x,...(va?{cargue:true}:{})});recien='';
+ const li=todos(q=>b.has(q.id)&&!listo(q)).filter(z=>!freno(z.a,z.p)).length;aviso(txt+(va?'. Pasó a Cargue':'')+(li?`. Se desfrenó ${li}`:''),()=>marca('estado',{paso:id,estado:e}))}
+let fotos=[];
+async function achicar(f){const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+function escribirNota(t,k){fotos=[];velo(`<h3>${E(t)}</h3><textarea id="rx" aria-label="Texto" placeholder="Escribe o dicta"></textarea><div class="fot" id="fot"></div><div class="bts"><label class="b" style="line-height:44px;cursor:pointer">Agregar foto<input type="file" id="fi" accept="image/*" multiple hidden></label><button class="b pri" data-env="${k}">Guardar</button></div>`);$('#rx').focus();
+ $('#fi').onchange=async e=>{for(const f of e.target.files)try{const b=await achicar(f);fotos.push(b);const im=new Image;im.src=URL.createObjectURL(b);im.alt='';$('#fot').append(im)}catch(x){aviso('Esa foto no se pudo leer')}e.target.value=''}}
+async function enviar(k){const tx=$('#rx').value.trim();if(!tx&&!fotos.length){$('#rx').focus();return}const r=[],f=fotos;for(let i=0;i<f.length;i++){const n=`obra/app/fotos/${nid()}.jpg`;await pon('foto:'+n,f[i]);r.push(n)}
+ const[t,id]=k.split(':');cierra();const m=t=='r'?await marca('responder',{paso:id,texto:tx,fotos:r}):await marca('nota',{act:id,texto:tx,fotos:r});aviso('Guardado para Claude',()=>marca('quitar',{ref:m.id}))}
+const compra=(c,est,des)=>{const e=c.estado,id=c.id;return marca('compra',{ref:id,estado:est,...(des?{destino:des}:{})}).then(()=>aviso(est=='comprado'?(des=='cargue'?'Comprado. Pasó a Cargue':'Comprado'):est=='pedido'?'Quedó pedido':'Quedó por comprar',()=>marca('compra',{ref:id,estado:e})))};
+const cargue=(v,est,t)=>{const e=v.estado,id=v.id;return marca('cargue',{ref:id,estado:est}).then(()=>t&&aviso(t,()=>marca('cargue',{ref:id,estado:e})))};
+function comprado(c){velo(`<h3>${E(c.que)}</h3><p>¿Cómo llega a la obra?</p><div class="bts"><button class="b pri" data-comd="cargue:${E(c.id)}">Va en el cargue</button><button class="b" data-comd="obra:${E(c.id)}">Llega directo</button></div>`)}
+
+/* ---------- Ver planos ---------- */
+let vz=null;function cierraVer(){$('#ver').hidden=true;$('#ver').innerHTML='';vz=null;if(pend)suave()}
+async function imagen(r){const c=window.caches&&!demo?await caches.open('obra-datos'):null,k='https://obra.local/'+r,g=c&&await c.match(k);if(g)return g.blob();if(!tok)throw new Error(demo?'En la prueba no se ven los planos':'Falta la llave');const x=await api(r.split('/').map(encodeURIComponent).join('/'),{raw:1});if(!x.ok)throw falla(x);const b=await x.blob();if(c)c.put(k,new Response(b)).catch(()=>{});return b}
+async function verPlano(id,n){let t;for(const l of Object.values(D.planos))t=t||l.find(x=>x.id==id);if(!t)return;const H=t.hojas,v=$('#ver');v.hidden=false;v.innerHTML=`<div class="bar"><button class="ic" data-cv aria-label="Cerrar plano">${ic('at')}</button><span>${E(t.titulo)} ${E(t.version)}${H.length>1?`<br>Hoja ${n+1} de ${H.length}`:''}</span>${H.length>1?`<button class="ic" data-hoja="${E(id)}|${(n+H.length-1)%H.length}" aria-label="Hoja anterior">${ic('at')}</button><button class="ic" data-hoja="${E(id)}|${(n+1)%H.length}" aria-label="Hoja siguiente">${ic('sg')}</button>`:''}</div>${t.mal?`<div class="fijo">Por corregir: ${E(t.mal)}</div>`:''}<div class="lz"><div class="cg">Cargando…</div></div>`;
+ const z=v.querySelector('.lz');vz=z;if(!H.length){z.innerHTML='<div class="cg">Este plano no tiene imagen. Ábrelo en la app Planos.</div>';return}
+ try{const b=await imagen(H[n].hi||H[n].lo);if(vz!==z)return;const im=new Image;im.alt=t.titulo;im.onload=()=>{z.replaceChildren(im);const W=z.clientWidth,A=z.clientHeight,k0=Math.min(W/im.naturalWidth,A/im.naturalHeight);let k=k0,x=(W-im.naturalWidth*k)/2,y=(A-im.naturalHeight*k)/2;const P=new Map,q=()=>im.style.transform=`translate(${x}px,${y}px) scale(${k})`,zoom=(f,cx,cy)=>{const n=Math.max(k0,Math.min(k0*12,k*f));x=cx-(cx-x)*n/k;y=cy-(cy-y)*n/k;k=n;q()};q();
+   z.onpointerdown=e=>{z.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY])};const R=()=>z.getBoundingClientRect();z.onpointerdown=e=>{z.setPointerCapture(e.pointerId);const r=R();P.set(e.pointerId,[e.clientX-r.left,e.clientY-r.top])};
+   z.onpointermove=e=>{if(!P.has(e.pointerId))return;const r=R(),a=[...P.values()],o=P.get(e.pointerId),w=[e.clientX-r.left,e.clientY-r.top];if(P.size==1){x+=w[0]-o[0];y+=w[1]-o[1];q()}else if(P.size==2){const f=a.find(p=>p!==o),d0=Math.hypot(o[0]-f[0],o[1]-f[1]),d1=Math.hypot(w[0]-f[0],w[1]-f[1]);x+=(w[0]-o[0])/2;y+=(w[1]-o[1])/2;zoom(d1/(d0||1),(w[0]+f[0])/2,(w[1]+f[1])/2)}P.set(e.pointerId,w)};z.onpointerup=z.onpointercancel=e=>P.delete(e.pointerId);z.onwheel=e=>{e.preventDefault();const r=R();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)};z.ondblclick=e=>{const r=R();zoom(k>k0*1.5?k0/k:3,e.clientX-r.left,e.clientY-r.top)}};im.src=URL.createObjectURL(b)}
+ catch(e){z.innerHTML=`<div class="cg">${E(e instanceof TypeError?'Sin señal. Este plano no se ha abierto antes en este aparato.':e.message)}</div>`}}
+
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b){if(ev.target.id=='velo')cierra();return}const d=b.dataset;
+ if(d.tab){pila=d.tab=='ini'?[{v:'ini'}]:[{v:'ini'},{v:d.tab}];pintar();scrollTo(0,0)}else if(d.ir)ir(d.ir);else if('at'in d)history.back();
+ else if('mas'in d){b.previousElementSibling.classList.remove('corta');b.remove()}
+ else if('todas'in d){cur().t=1;const y=scrollY;pintar();scrollTo(0,y)}
+ else if(d.ch){const{a,p}=busca(D,d.ch);if(listo(p))return estado(a,p,{estado:'pendiente'},'Volvió a pendiente');const f=freno(a,p);
+  if(f)velo(`<h3>Esto está frenado</h3><p>${E(f)}</p><div class="bts"><button class="b pri" data-no>Dejarlo frenado</button><button class="b" data-sigue="${p.id}">Sigue igual</button></div>`);else estado(a,p,{estado:'hecho'},'Hecho')}
+ else if('no'in d)cierra();
+ else if(d.sigue){const{a,p}=busca(D,d.sigue),f=freno(a,p);cierra();estado(a,p,{estado:'hecho',sigue:f},'Hecho')}
+ else if(d.apr){const{a,p}=busca(D,d.apr);estado(a,p,{estado:p.etapa=='definir'?'hecho':'pendiente',aprueba:true,dijo:'Aprobó la propuesta en la app Obra'},'Aprobado')}
+ else if(d.resp)escribirNota(busca(D,d.resp).p.que,'r:'+d.resp);else if(d.notaa)escribirNota('Nota para Claude','n:'+d.notaa);else if(d.env)enviar(d.env);
+ else if(d.pide){const{p}=busca(D,d.pide),y=scrollY;await marca('pedir',{paso:d.pide,on:!p.pedido});scrollTo(0,y)}
+ else if(d.com){const c=D.compras.items.find(x=>x.id==d.com);if(c.estado=='comprado')return compra(c,'falta');const f=frenoC(c);if(f)velo(`<h3>No comprar todavía</h3><p>${E(f)}</p><div class="bts"><button class="b pri" data-no>Dejarlo frenado</button><button class="b" data-comf="${E(c.id)}">Ya lo compré</button></div>`);else comprado(c)}
+ else if(d.comf)comprado(D.compras.items.find(x=>x.id==d.comf));
+ else if(d.comd){const[k,...r]=d.comd.split(':'),c=D.compras.items.find(x=>x.id==r.join(':'));cierra();compra(c,'comprado',k)}
+ else if(d.comi){const c=D.compras.items.find(x=>x.id==d.comi);velo(`<h3>${E(c.que)}</h3><p>${E(c.detalle||'Sin más datos.')}${c.precio?`\n${plata(c.precio)}. ${E(c.fuente)}`:''}</p><div class="bts">${c.estado=='pedido'?`<button class="b" data-coms="falta:${E(c.id)}">No está pedido</button>`:c.estado=='falta'?`<button class="b" data-coms="pedido:${E(c.id)}">Ya lo pedí</button>`:''}<button class="b" data-coms="no va:${E(c.id)}">No va</button><button class="b pri" data-no>Cerrar</button></div>`)}
+ else if(d.coms){const[k,...r]=d.coms.split(':'),c=D.compras.items.find(x=>x.id==r.join(':'));cierra();const e=c.estado;if(k=='no va')marca('compra',{ref:c.id,estado:k}).then(()=>aviso('Quitado de Compras',()=>marca('compra',{ref:c.id,estado:e})));else compra(c,k)}
+ else if(d.car){const v=D.cargue.find(x=>x.id==d.car);cargue(v,v.estado=='subido'?'por subir':'subido')}
+ else if(d.cari){const v=D.cargue.find(x=>x.id==d.cari);velo(`<h3>${E(v.que)}</h3><div class="bts"><button class="b" data-cars="en obra:${E(v.id)}">Ya está en la obra</button><button class="b" data-cars="quitado:${E(v.id)}">Quitar del cargue</button></div>`)}
+ else if(d.cars){const[k,...r]=d.cars.split(':'),v=D.cargue.find(x=>x.id==r.join(':'));cierra();cargue(v,k,k=='quitado'?'Quitado del cargue':'Ya está en la obra')}
+ else if('viaje'in d){const l=D.cargue.filter(v=>v.estado=='subido').map(v=>v.id);await marca('viaje',{});aviso('Llegó a la obra',async()=>{for(const r of l)await marca('cargue',{ref:r,estado:'subido'})})}
+ else if(d.agr){const i=$('#nuevo'),q=i.value.trim();if(!q){i.focus();return}i.value='';i.blur();await marca(d.agr,{que:q});aviso('Agregado')}
+ else if(d.plano)verPlano(d.plano,0);else if(d.hoja){const[i,n]=d.hoja.split('|');verPlano(i,+n)}else if('cv'in d)cierraVer();
+ else if('sync'in d){b.textContent='Sincronizando…';await sincronizar();pintar()}
+ else if('llave'in d){const v=$('#llave').value.trim();if(!v)return $('#llave').focus();tok=v;await pon('llave',v);etag='';S.est='ok';await sincronizar();pintar();aviso(S.est=='ok'?'Llave guardada':S.msj)}
+ else if('tono'in d){document.documentElement.dataset.tema=d.tono;ls('obra_tono',d.tono);tonoBarra()}
+ else if('inst'in d&&window.instEv){window.instEv.prompt()}});
+document.addEventListener('input',e=>{if(e.target.id!='q')return;const q=norm(e.target.value.trim()),r=$('#res');if(q.length<2){r.innerHTML='';return}const L=D.actividades.filter(a=>norm([a.nombre,a.frente,D.elementos[a.elemento],...a.pasos.map(p=>p.que)].join(' ')).includes(q)),pr=a=>norm(a.nombre+' '+D.elementos[a.elemento]).includes(q)?0:1;L.sort((x,y)=>pr(x)-pr(y));r.innerHTML=L.length?L.map(a=>`<button class="fr" style="grid-template-columns:minmax(0,1fr) 18px" data-ir="act:${a.id}" data-uso="Resultado"><span class="n">${E(a.nombre)}<br><small>${E(a.frente)}</small></span>${ic('sg')}</button>`).join(''):'<p class="nota" style="margin-top:12px">Nada con ese texto.</p>'});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='nuevo')document.querySelector('[data-agr]').click();if(e.key=='Escape'){if(!$('#ver').hidden)cierraVer();else if(!$('#velo').hidden)cierra()}});
+const tonoBarra=()=>document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--papel').trim();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.instEv=e;$('#inst').innerHTML=`<div class="inst"><span>Ponla en tu pantalla de inicio</span><button class="b pri" style="flex:none" data-inst>Instalar</button></div>`});addEventListener('appinstalled',()=>$('#inst').innerHTML='');
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')sincronizar();else subir()});addEventListener('pagehide',()=>subir());addEventListener('online',()=>sincronizar());
+setInterval(()=>{if(document.visibilityState=='visible')sincronizar()},60000);
+(async()=>{document.documentElement.dataset.tema=ls('obra_tono')||'';tonoBarra();history.replaceState({n:0},'');await abrir();
+ if(demo)B=await(await fetch('demo.json')).json();else{B=await lee('vista')||null;M=await lee('marcas')||[]}
+ armar();try{const l=JSON.parse(ls('obra_lugar'));if(!demo&&l&&Date.now()-l.t<432e5&&l.pila[0].v=='ini'&&l.pila.every(x=>VI[x.v])&&D)pila=l.pila}catch(e){}
+ pintar();await sincronizar();if(!D)pintar();if(!demo&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})})();
+</script></body></html>

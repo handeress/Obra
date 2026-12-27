@@ -1,0 +1,13 @@
+# Obra
+
+App para llevar las obras de Andrés: qué se puede hacer ya, qué está frenado y por qué, compras y cargue. Este repositorio solo tiene el código; los datos están en un repositorio privado.
+
+- Lee `obra/vista/<obra>.json` y escribe solo `obra/app/<AAAA-MM>-<equipo>.json` y `obra/app/fotos/`. Nunca toca la base: GitHub pasa las marcas con `herramientas/obra.py aplicar`.
+- Cada toque es una marca `{id, t, equipo, obra, tipo, …}`. Tipos: `estado`, `responder`, `nota`, `quitar`, `pedir`, `compra`, `compranueva`, `cargue`, `carguenueva`, `viaje`. Mientras la marca no ha entrado a la base, la app la muestra aplicada (`aplica`, misma regla que `obra.py`).
+- Frenos (`freno`): taller espera definir y medir; obra espera definir y taller; un plano de corte por corregir frena el taller de su elemento. "Sigue igual" pasa y queda anotado.
+- `?demo`: datos inventados, no guarda.
+- Prueba: `herramientas/pruebas/obra_app.py` en el repositorio de datos.
+- En cada cambio: subir `VERSION` en index.html y `CACHE` en sw.js.
+
+## Versiones
+- 1.0 (27/12/2026): primera versión.
