@@ -11,3 +11,4 @@ App para llevar las obras de Andrés: qué se puede hacer ya, qué está frenado
 
 ## Versiones
 - 1.0 (27/12/2026): primera versión.
+- 1.1 (27/12/2026): botón de modo oscuro (colores de Listas) y botón para pedir cambios (`solicitudes.js`, copia de `herramientas/solicitudes.js`).

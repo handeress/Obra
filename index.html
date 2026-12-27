@@ -4,10 +4,12 @@
 <meta name="theme-color" content="#f4f1ea">
 <title>Obra</title>
 <script src="uso.js" data-app="obra"></script>
+<script src="solicitudes.js" data-app="obra"></script>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png">
 <style>
 :root{--papel:#f4f1ea;--hoja:#fffdf8;--tinta:#1d1b18;--gris:#6b655b;--linea:#ddd6c8;--acento:#c2410c;--ok:#15803d;--av:#a35a00;--no:#b91c1c;--avF:#fbeccb;--noF:#f9dedb;--okF:#dcefdf;--sobre:#fff}
-html[data-tema=taupe]{--papel:#5a534a;--hoja:#665f55;--tinta:#f4eee4;--gris:#d3c9bb;--linea:#7d7568;--acento:#f7ae7a;--ok:#9adcae;--av:#f5cf7e;--no:#f7aca2;--avF:#6e5f3e;--noF:#744b45;--okF:#4f6651;--sobre:#2b2620}
+html[data-tema=taupe]{--papel:#5a534a;--hoja:#665f55;--tinta:#f1ebe1;--gris:#cfc5b7;--linea:#7a7266;--acento:#f4a26b;--ok:#8fd3a3;--av:#f5cf7e;--no:#f19a8f;--avF:#6b5a35;--noF:#744b45;--okF:#4f6651;--sobre:#3a342d;--hun:#4f4941;--hunTx:#7e766a;--hunOk:#6f8a72}
+html[data-tema=taupe] .hecho{background:var(--hun);box-shadow:inset 0 2px 5px rgba(0,0,0,.45);border-radius:8px;border-bottom-color:transparent;margin:3px 0}html[data-tema=taupe] .hecho .t,html[data-tema=taupe] .hecho .t small{color:var(--hunTx)}html[data-tema=taupe] .hecho .ch i{background:none;border-color:var(--hunOk);color:var(--hunOk)}html[data-tema=taupe] .espera,html[data-tema=taupe] #aviso{background:#2f2a25;color:var(--tinta)}
 *{box-sizing:border-box}html,body{margin:0}
 body{font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--papel);color:var(--tinta);-webkit-tap-highlight-color:transparent}
 button,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
@@ -56,6 +58,7 @@ textarea{width:100%;background:var(--hoja);border:1px solid var(--gris);border-r
 .fijo{position:sticky;top:0;background:var(--noF);color:var(--tinta);padding:10px 14px;font-size:14px;z-index:7;display:block;width:100%}
 .inst{display:flex;align-items:center;gap:10px;background:var(--hoja);border-bottom:1px solid var(--linea);padding:8px 14px}.inst span{flex:1}
 input[type=text],input[type=password],input[type=search]{font:inherit;color:inherit;width:100%;background:var(--hoja);border:1px solid var(--gris);border-radius:6px;padding:0 12px;min-height:48px}
+input::placeholder,textarea::placeholder{color:var(--gris);opacity:1}
 .agr{display:flex;gap:8px;margin:14px 0}.agr input{flex:1;min-width:0}.agr .b{flex:none}
 .fot{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.fot img{width:72px;height:72px;object-fit:cover;border-radius:4px}
 #ver{position:fixed;inset:0;z-index:10;background:#fff;display:flex;flex-direction:column}#ver[hidden]{display:none}#ver .bar{display:flex;align-items:center;gap:6px;background:var(--papel);color:var(--tinta);padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top))}#ver .bar span{flex:1;font-weight:600;font-size:15px}
@@ -66,8 +69,8 @@ input[type=text],input[type=password],input[type=search]{font:inherit;color:inhe
 </head><body>
 <div id="alSync"></div><header id="cab"></header><div id="inst"></div><main id="m"></main><nav id="nav"></nav><div id="aviso" role="status" hidden></div><div id="velo" hidden></div><div id="ver" hidden></div>
 <script>
-const VERSION='1.0',OBRA='suesca',REPO='handeress/Bitacora-datos',demo=/[?&]demo/.test(location.search);
-const I={ini:'<path d="M4 11l8-7 8 7v9H4z"/>',tal:'<path d="M3 18l11-11 4 4L7 22H3zM14 7l3-3 4 4-3 3"/>',com:'<path d="M3 4h3l2 11h10l3-8H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',car:'<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',obr:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3M10 8v5M14 8v5"/>',at:'<path d="M15 5l-7 7 7 7"/>',sg:'<path d="M9 6l6 6-6 6"/>',ok:'<path d="M5 13l4 4L19 7"/>',lup:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',aju:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
+const VERSION='1.1',OBRA='suesca',REPO='handeress/Bitacora-datos',demo=/[?&]demo/.test(location.search);
+const I={ini:'<path d="M4 11l8-7 8 7v9H4z"/>',tal:'<path d="M3 18l11-11 4 4L7 22H3zM14 7l3-3 4 4-3 3"/>',com:'<path d="M3 4h3l2 11h10l3-8H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',car:'<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',obr:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3M10 8v5M14 8v5"/>',at:'<path d="M15 5l-7 7 7 7"/>',sg:'<path d="M9 6l6 6-6 6"/>',ok:'<path d="M5 13l4 4L19 7"/>',lup:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',lun:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',aju:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=q=>document.querySelector(q),plata=n=>'$'+n.toLocaleString('es-CO'),norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -109,7 +112,7 @@ async function marca(tipo,x){const m={id:nid(),t:ahoraL(),equipo:eq,obra:OBRA,ti
  S.sucio=true;ponEst();programar();return m}
 
 /* ---------- GitHub ---------- */
-let tok='',sha,etag='',tSub=0,subiendo=false;
+let tok='';Solicitudes.llave=()=>tok;let sha,etag='',tSub=0,subiendo=false;
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 const api=(r,o={})=>fetch(`https://api.github.com/repos/${REPO}/contents/${r}`,{method:o.method||'GET',body:o.body,cache:'no-store',keepalive:!!(o.body&&o.body.length<6e4),headers:{Authorization:'Bearer '+tok,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.etag?{'If-None-Match':o.etag}:{})}});
 const falla=r=>{const e=new Error(r.status==401?'La llave no sirve o venció':r.status==403||r.status==404?'La llave no tiene permiso sobre los datos':'GitHub respondió '+r.status);e.llave=r.status==401;return e};
@@ -182,7 +185,7 @@ act(id){const a=D.actividades.find(x=>x.id==id);if(!a)return['Ficha','<p class="
 bus(){return['Buscar',`<input type="search" id="q" placeholder="Actividad, paso o elemento" aria-label="Buscar" autocomplete="off"><div id="res"></div>`]},
 aju(){const f=M.filter(m=>!m.sub).length,u=+ls('obra_ok')||0;return['Ajustes',`<h2>Sincronización</h2><ul class="lin"><li><span>Estado</span><span class="r">${demo?'Prueba, no guarda':S.est=='err'?E(S.msj):S.est=='sin'?'Sin señal':'Bien'}</span></li><li><span>Marcas por subir</span><span class="r">${f}</span></li><li><span>Marcas entrando a la base</span><span class="r">${M.length-f}</span></li><li><span>Última conexión</span><span class="r">${u?cuando(u):'Nunca'}</span></li><li><span>Datos armados</span><span class="r">${B?cuando(B.generado):'-'}</span></li></ul><div class="bts" style="margin:12px 0"><button class="b pri" data-sync>Sincronizar ahora</button></div>
  <h2>Llave</h2><p class="nota">Usa la misma de la Bitácora. Solo pégala si aquí dice que falta o que no sirve.</p><div class="agr"><input type="password" id="llave" aria-label="Llave de GitHub" autocomplete="off"><button class="b" data-llave>Guardar</button></div>
- <h2>Tono</h2><div class="bts"><button class="b" data-tono="">Claro</button><button class="b" data-tono="taupe">Taupe</button></div><p class="nota" style="margin-top:24px">Obra ${VERSION}</p>`]}};
+ <h2>Tono</h2><div class="bts"><button class="b" data-tono="">Claro</button><button class="b" data-tono="taupe">Oscuro</button></div><p class="nota" style="margin-top:24px">Obra ${VERSION}</p>`]}};
 const NOM={ini:'inicio',dec:'esperan',cla:'claude',fr:'frente',tal:'taller',obr:'obra',com:'compras',car:'cargue',act:'ficha',bus:'buscar',aju:'ajustes'};
 
 /* ---------- Navegación: subpágina → pestaña → Inicio → cerrar ---------- */
@@ -192,7 +195,7 @@ addEventListener('popstate',e=>{if(salto){salto=false;return}if(!$('#ver').hidde
 const ir=x=>{const i=x.indexOf(':'),n=i<0?{v:x}:{v:x.slice(0,i),id:x.slice(i+1)};cur().y=scrollY;if(cur().v==n.v&&cur().id==n.id)return;pila.push(n);pintar();scrollTo(0,0);if(n.v=='bus')$('#q').focus()};
 function pintar(){if(!D){$('#cab').innerHTML='<h1>Obra</h1>'+(S.est=='err'?`<button class="ic" data-ir="aju" aria-label="Ajustes">${ic('aju')}</button>`:'');if(cur().v=='aju'){B=null;const[t,h]=VI.aju();$('#m').innerHTML=h}else $('#m').innerHTML=`<p class="nota">${S.est=='sin'?'Sin señal. La primera vez hay que abrirla con internet.':S.est=='err'?E(S.msj)+'. Ábrelo en Ajustes, arriba a la derecha.':'Cargando los datos de la obra…'}</p>`;$('#nav').innerHTML='';return}
  const c=cur(),[t,h]=VI[c.v](c.id),b=(pila[1]&&['tal','com','car','obr'].includes(pila[1].v))?pila[1].v:'ini';S.vista=NOM[c.v];
- $('#cab').innerHTML=`${pila.length>1?`<button class="ic" data-at aria-label="Atrás">${ic('at')}</button>`:''}<h1>${E(t)}</h1>${c.v=='bus'?'':`<button class="ic" data-ir="bus" aria-label="Buscar">${ic('lup')}</button>`}<button class="ic" data-ir="aju" aria-label="Ajustes">${ic('aju')}<i class="punto"></i></button>`;
+ $('#cab').innerHTML=`${pila.length>1?`<button class="ic" data-at aria-label="Atrás">${ic('at')}</button>`:''}<h1>${E(t)}</h1>${c.v=='ini'?`<button class="ic" data-luna aria-label="Modo oscuro">${ic('lun')}</button>`:''}${Solicitudes.boton()}${c.v=='bus'?'':`<button class="ic" data-ir="bus" aria-label="Buscar">${ic('lup')}</button>`}<button class="ic" data-ir="aju" aria-label="Ajustes">${ic('aju')}<i class="punto"></i></button>`;
  $('#m').innerHTML=h;const n=esperan().length,s=D.cargue.filter(v=>v.estado=='por subir').length;
  $('#nav').innerHTML=[['ini','Inicio',n],['tal','Taller'],['com','Compras'],['car','Cargue',s],['obr','En obra']].map(([v,x,k])=>`<button data-tab="${v}" class="${b==v?'on':''}">${ic(v)}${x}${k?`<b>${k}</b>`:''}</button>`).join('');ponEst();syncHist();ls('obra_lugar',JSON.stringify({t:Date.now(),pila:pila.map(x=>({v:x.v,id:x.id}))}))}
 let pend=false;const ocupado=()=>!$('#velo').hidden||!$('#ver').hidden||/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName);
@@ -251,6 +254,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(d.plano)verPlano(d.plano,0);else if(d.hoja){const[i,n]=d.hoja.split('|');verPlano(i,+n)}else if('cv'in d)cierraVer();
  else if('sync'in d){b.textContent='Sincronizando…';await sincronizar();pintar()}
  else if('llave'in d){const v=$('#llave').value.trim();if(!v)return $('#llave').focus();tok=v;await pon('llave',v);etag='';S.est='ok';await sincronizar();pintar();aviso(S.est=='ok'?'Llave guardada':S.msj)}
+ else if('luna'in d){const n=document.documentElement.dataset.tema=='taupe'?'':'taupe';document.documentElement.dataset.tema=n;ls('obra_tono',n);tonoBarra()}
  else if('tono'in d){document.documentElement.dataset.tema=d.tono;ls('obra_tono',d.tono);tonoBarra()}
  else if('inst'in d&&window.instEv){window.instEv.prompt()}});
 document.addEventListener('input',e=>{if(e.target.id!='q')return;const q=norm(e.target.value.trim()),r=$('#res');if(q.length<2){r.innerHTML='';return}const L=D.actividades.filter(a=>norm([a.nombre,a.frente,D.elementos[a.elemento],...a.pasos.map(p=>p.que)].join(' ')).includes(q)),pr=a=>norm(a.nombre+' '+D.elementos[a.elemento]).includes(q)?0:1;L.sort((x,y)=>pr(x)-pr(y));r.innerHTML=L.length?L.map(a=>`<button class="fr" style="grid-template-columns:minmax(0,1fr) 18px" data-ir="act:${a.id}" data-uso="Resultado"><span class="n">${E(a.nombre)}<br><small>${E(a.frente)}</small></span>${ic('sg')}</button>`).join(''):'<p class="nota" style="margin-top:12px">Nada con ese texto.</p>'});
