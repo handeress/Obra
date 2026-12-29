@@ -5,6 +5,7 @@
 <title>Obra</title>
 <script src="uso.js" data-app="obra"></script>
 <script src="solicitudes.js" data-app="obra"></script>
+<script src="comun.js"></script>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png">
 <style>
 :root{--papel:#f4f1ea;--hoja:#fffdf8;--tinta:#1d1b18;--gris:#6b655b;--linea:#ddd6c8;--acento:#c2410c;--ok:#15803d;--av:#a35a00;--no:#b91c1c;--avF:#fbeccb;--noF:#f9dedb;--okF:#dcefdf;--sobre:#fff}
@@ -63,16 +64,18 @@ input::placeholder,textarea::placeholder{color:var(--gris);opacity:1}
 .fot{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.fot img{width:72px;height:72px;object-fit:cover;border-radius:4px}
 #ver{position:fixed;inset:0;z-index:10;background:#fff;display:flex;flex-direction:column}#ver[hidden]{display:none}#ver .bar{display:flex;align-items:center;gap:6px;background:var(--papel);color:var(--tinta);padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top))}#ver .bar span{flex:1;font-weight:600;font-size:15px}
 #ver .lz{flex:1;overflow:hidden;touch-action:none;position:relative}#ver img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}#ver .cg{padding:24px;color:#333;position:absolute}
+.ad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;min-height:52px;padding:10px 0;border-bottom:1px solid var(--linea)}.ad b{white-space:nowrap}.ad .n small{display:block;font-size:14px;color:var(--gris);margin-top:2px}.ad .su.no{color:var(--no)}.ad .su.si{color:var(--ok)}
+.obs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.obs button{min-height:44px;padding:0 16px;border:1px solid var(--gris);border-radius:22px;font-weight:600}.obs .on{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}.li .t{cursor:auto}.li button.t{cursor:pointer}
 @media(min-width:900px){main{max-width:860px}}
 @media(prefers-reduced-motion:no-preference){.p.recien{animation:rec 1.2s}@keyframes rec{0%{background:var(--okF)}100%{background:transparent}}}
 </style>
 </head><body>
 <div id="alSync"></div><header id="cab"></header><div id="inst"></div><main id="m"></main><nav id="nav"></nav><div id="aviso" role="status" hidden></div><div id="velo" hidden></div><div id="ver" hidden></div>
 <script>
-const VERSION='1.1',OBRA='suesca',REPO='handeress/Bitacora-datos',demo=/[?&]demo/.test(location.search);
+const VERSION='1.2',REPO='handeress/Bitacora-datos',demo=/[?&]demo/.test(location.search);
 const I={ini:'<path d="M4 11l8-7 8 7v9H4z"/>',tal:'<path d="M3 18l11-11 4 4L7 22H3zM14 7l3-3 4 4-3 3"/>',com:'<path d="M3 4h3l2 11h10l3-8H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',car:'<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',obr:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3M10 8v5M14 8v5"/>',at:'<path d="M15 5l-7 7 7 7"/>',sg:'<path d="M9 6l6 6-6 6"/>',ok:'<path d="M5 13l4 4L19 7"/>',lup:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',lun:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',aju:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
-const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const E=Comun.esc;
 const $=q=>document.querySelector(q),plata=n=>'$'+n.toLocaleString('es-CO'),norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const cuando=t=>new Date(t).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),dia=f=>f?f.slice(8,10)+'/'+f.slice(5,7):'';
 const EN_OBRA=['obra','medir','definir en obra'],etq=p=>({definir:'Definir',medir:'Medir en obra',taller:'Taller','definir en obra':'Definir en obra',obra:'Obra',oficina:'Oficina'}[p.etapa]);
@@ -86,6 +89,7 @@ const pon=async(k,v)=>DB&&!demo?tx('readwrite',s=>v===undefined?s.delete(k):s.pu
 
 /* ---------- Estado ----------
    B: lo último que armó GitHub (obra/vista). M: mis marcas de este aparato. D: B con mis marcas que aún no están en la base. */
+let OBRA='suesca',OBRAS=[];try{OBRA=localStorage.getItem('obra_cual')||'suesca'}catch(e){}const kv=()=>OBRA=='suesca'?'vista':'vista:'+OBRA;   // cada obra guarda su copia en el aparato
 let B=null,M=[],D=null;const S={vista:'inicio',est:'ok',msj:'',ultima:0,dif:{}};window.S=S;
 let eq='';try{eq=localStorage.getItem('uso_equipo')||localStorage.getItem('obra_equipo')||'';if(!eq){eq='eq-'+Math.random().toString(36).slice(2,8);localStorage.setItem('obra_equipo',eq)}}catch(e){eq='eq-x'}
 const ahoraL=()=>{const d=new Date(Date.now()-5*36e5);return d.toISOString().slice(0,23)};   // hora de Bogotá
@@ -106,7 +110,7 @@ function aplica(d,m){const V=d.cargue,C=d.compras.items;
  else if(m.tipo=='cargue'){const x=V.find(x=>x.id==m.ref);if(x)x.estado=m.estado}
  else if(m.tipo=='carguenueva')V.push({id:m.id,que:m.que,origen:'Herramienta y otros',estado:'por subir'});
  else if(m.tipo=='viaje')for(const x of V)if(x.estado=='subido')x.estado='en obra'}
-function armar(){if(!B)return;D=JSON.parse(JSON.stringify(B));const ya=new Set(B.aplicadas);for(const m of M)if(!ya.has(m.id)){try{aplica(D,m)}catch(e){console.error(e)}}}
+function armar(){if(!B)return;D=JSON.parse(JSON.stringify(B));const ya=new Set(B.aplicadas);for(const m of M)if((m.obra||'suesca')==OBRA&&!ya.has(m.id)){try{aplica(D,m)}catch(e){console.error(e)}}}
 async function marca(tipo,x){const m={id:nid(),t:ahoraL(),equipo:eq,obra:OBRA,tipo,...x};M.push(m);armar();pintar();
  try{await pon('marcas',M)}catch(e){aviso('El celular no dejó guardar: revisa el espacio libre')}
  S.sucio=true;ponEst();programar();return m}
@@ -116,7 +120,7 @@ let tok='';Solicitudes.llave=()=>tok;let sha,etag='',tSub=0,subiendo=false;
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 const api=(r,o={})=>fetch(`https://api.github.com/repos/${REPO}/contents/${r}`,{method:o.method||'GET',body:o.body,cache:'no-store',keepalive:!!(o.body&&o.body.length<6e4),headers:{Authorization:'Bearer '+tok,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.etag?{'If-None-Match':o.etag}:{})}});
 const falla=r=>{const e=new Error(r.status==401?'La llave no sirve o venció':r.status==403||r.status==404?'La llave no tiene permiso sobre los datos':'GitHub respondió '+r.status);e.llave=r.status==401;return e};
-const llaveBit=()=>new Promise(res=>{try{const r=indexedDB.open('bitacora');r.onupgradeneeded=()=>{try{r.transaction.abort()}catch(e){}res('')};r.onerror=()=>res('');r.onsuccess=()=>{const d=r.result;try{if(!d.objectStoreNames.contains('meta')){d.close();return res('')}const g=d.transaction('meta').objectStore('meta').get('token');g.onsuccess=()=>{d.close();res(g.result&&g.result.v||'')};g.onerror=()=>{d.close();res('')}}catch(e){d.close();res('')}}}catch(e){res('')}});
+const llaveBit=Comun.llave;
 const mio=()=>'obra/app/'+ahoraL().slice(0,7)+'-'+eq+'.json';
 /* Sube mis marcas agrupadas: 20 s después de la primera, o de una al salir. Cada aparato escribe solo su archivo. */
 function programar(){if(demo||tSub)return;tSub=setTimeout(()=>{tSub=0;subir()},20000)}
@@ -128,8 +132,9 @@ async function subir(){if(demo||!tok||subiendo)return;const nue=M.filter(m=>!m.s
    if((r.status==409||r.status==422)&&i<4){await new Promise(z=>setTimeout(z,1500*(i+1)));continue}if(!r.ok)throw falla(r);
    for(const m of env)m.sub=1;await pon('marcas',M);break}
   bien();setTimeout(traer,25000);setTimeout(traer,50000)}catch(e){mal(e)}finally{subiendo=false}if(S.est!='err'&&M.some(m=>!m.sub))programar()}
-async function traer(){if(demo||!tok||!navigator.onLine)return;try{const r=await api(`obra/vista/${OBRA}.json`,{raw:1,etag});if(r.status==304)return bien();if(!r.ok)throw falla(r);const j=await r.json();etag=r.headers.get('ETag')||'';
-  if(B&&j.generado<B.generado)return bien();B=j;await pon('vista',B);
+async function traer(){if(demo||!tok||!navigator.onLine)return;try{const x=await api('obra/vista/indice.json',{raw:1});if(x.ok){OBRAS=(await x.json()).obras;await pon('obras',OBRAS)}
+  const r=await api(`obra/vista/${OBRA}.json`,{raw:1,etag});if(r.status==304)return bien();if(!r.ok)throw falla(r);const j=await r.json();etag=r.headers.get('ETag')||'';
+  if(j.obra!=OBRA||B&&B.obra==OBRA&&j.generado<B.generado)return bien();B=j;await pon(kv(),B);
   const ya=new Set(B.aplicadas),lim=Date.now()-30*864e5,n=M.length;M=M.filter(m=>!ya.has(m.id)||!m.sub);if(M.length!=n)await pon('marcas',M);armar();bien();suave()}catch(e){mal(e)}}
 function bien(){S.est='ok';S.msj='';S.ultima=Date.now();S.desde=0;ls('obra_ok',S.ultima);ponEst()}
 function mal(e){if(!navigator.onLine||e instanceof TypeError){S.est='sin';S.msj='Sin señal';return ponEst()}S.est='err';S.msj=e.message;S.llave=e.llave;S.desde=S.desde||Date.now();ponEst()}
@@ -150,6 +155,9 @@ const debe=()=>{const L=todos(p=>!listo(p)&&(abiertas(p).length||p.pedido||(['de
 function luz(as){const ps=as.flatMap(a=>a.pasos.filter(p=>!listo(p)&&(p.etapa=='taller'||EN_OBRA.includes(p.etapa))).map(p=>freno(a,p))),n=ps.filter(x=>!x).length,me=as.flatMap(a=>a.pasos).filter(p=>/por revisar|espera/.test(p.estado)).length;
  return[!ps.length?'g':!n?'r':n<ps.length?'a':'v',ps.length?`${n} de ${ps.length}`:'Sin trabajo',me]}
 
+/* Cambia de obra: cada una con sus datos; las marcas sin subir de la otra siguen guardadas y suben igual. */
+async function cambiaObra(o){if(o==OBRA)return;OBRA=o;ls('obra_cual',o);etag='';B=await lee(kv())||null;D=null;pila=[{v:'ini'}];armar();pintar();await sincronizar();pintar()}
+
 /* ---------- Pantallas ---------- */
 let recien='';
 const fila=({a,p},nom)=>{const f=freno(a,p),m=!f&&!listo(p)&&p.etapa=='obra'&&a.pasos.find(q=>['medir','definir en obra'].includes(q.etapa)&&!listo(q));
@@ -160,8 +168,10 @@ const agregar=(k,t)=>`<div class="agr"><input type="text" id="nuevo" placeholder
 const notas=l=>l.map(n=>`<li><span>${E(n.texto||'Foto')}${(n.fotos||[]).length?`<br><small>${n.fotos.length} foto${n.fotos.length>1?'s':''}</small>`:''}${n.atendida?`<br><small>Hecho: ${E(n.hecho)}</small>`:''}</span><span class="r"><small>${dia(n.fecha)}<br>${n.atendida?'Atendida':'Para Claude'}</small></span></li>`).join('');
 const VI={
 ini(){const n=esperan(),fr=[...new Set(D.actividades.map(a=>a.frente))],r=n.filter(x=>x.p.estado=='por revisar').length,d=debe(),o={r:0,a:1,v:2,g:3},L=fr.map(f=>[f,luz(D.actividades.filter(a=>a.frente==f))]).sort((x,y)=>o[x[1][0]]-o[y[1][0]]);
- const q=n.length-r;return[D.nombre,`${n.length?`<button class="espera" data-ir="dec">${n.length==1?'1 cosa te espera':n.length+' cosas te esperan'}<small>${[r&&(r==1?'1 propuesta mía por aprobar':r+' propuestas mías por aprobar'),q&&(q==1?'1 dato que solo tienes tú':q+' datos que solo tienes tú')].filter(Boolean).join(', ')}</small></button>`:''}
+ const q=n.length-r;return[D.nombre,`${OBRAS.length>1?`<div class="obs" role="group" aria-label="Escoger obra">${OBRAS.map(o=>`<button class="${o.id==OBRA?'on':''}" data-cual="${E(o.id)}" aria-label="Escoger obra" aria-pressed="${o.id==OBRA}">${E(o.nombre)}</button>`).join('')}</div>`:''}${n.length?`<button class="espera" data-ir="dec">${n.length==1?'1 cosa te espera':n.length+' cosas te esperan'}<small>${[r&&(r==1?'1 propuesta mía por aprobar':r+' propuestas mías por aprobar'),q&&(q==1?'1 dato que solo tienes tú':q+' datos que solo tienes tú')].filter(Boolean).join(', ')}</small></button>`:''}
  <button class="fr" style="grid-template-columns:minmax(0,1fr) auto 18px" data-ir="cla"><span class="n">Claude debe</span><small>${d.length} cosas</small>${ic('sg')}</button>
+ ${D.adicionales?`<button class="fr" style="grid-template-columns:minmax(0,1fr) auto 18px" data-ir="adi"><span class="n">Adicionales${D.adicionales.pendientes.length?`<em>${D.adicionales.pendientes.length} sin valor o sin cobrar</em>`:''}</span><small>${plata(D.adicionales.items.reduce((s,x)=>s+x.valor,0))}</small>${ic('sg')}</button>`:''}
+ ${D.clientas?`<button class="fr" style="grid-template-columns:minmax(0,1fr) auto 18px" data-ir="lis"><span class="n">Lista de las clientas</span><small>${D.clientas.items.filter(x=>x.estado=='hecho').length} de ${D.clientas.items.length}</small>${ic('sg')}</button>`:''}
  <h2>Frentes de la obra</h2><div class="ley"><span><i class="luz r"></i>Todo frenado</span><span><i class="luz a"></i>Algo frenado</span><span><i class="luz v"></i>Nada frenado</span></div><p class="nota">El número es lo que ya se puede hacer.</p>
  ${L.map(([f,l])=>`<button class="fr" data-ir="fr:${E(f)}" data-uso="Abrir frente"><i class="luz ${l[0]}"></i><span class="n">${E(f)}${l[2]?`<em>${l[2]==1?'1 cosa te espera':l[2]+' cosas te esperan'}</em>`:''}</span><small>${l[1]}</small>${ic('sg')}</button>`).join('')}`]},
 dec(){const n=esperan();return['Te esperan',n.length?n.map(({a,p})=>{const r=p.estado=='por revisar',x=p.detalle||'';return`<div class="caja"><h3>${E(p.que)}</h3><p class="de">${E(a.frente)}. ${r?'Propuesta mía por aprobar.':'Necesito un dato tuyo.'}</p><p class="${x.length>170?'corta':''}">${E(x)}</p>${x.length>170?'<button class="mas" data-mas>Leer todo</button>':''}<div class="bts">${r?`<button class="b pri" data-apr="${p.id}">Aprobar</button><button class="b" data-resp="${p.id}">Corregir</button>`:`<button class="b pri" data-resp="${p.id}">Responder</button>`}<button class="b" data-ir="act:${a.id}">Ver ficha</button></div></div>`}).join(''):'<p class="nota">Nada te espera.</p>']},
@@ -182,11 +192,17 @@ act(id){const a=D.actividades.find(x=>x.id==id);if(!a)return['Ficha','<p class="
  ${co.length?`<h2>Por comprar <span>${co.length}</span></h2><ul class="lin">${co.map(c=>`<li><span>${E(c.que)}</span></li>`).join('')}</ul>`:''}
  ${de.length?`<h2>Decisiones vigentes <span>${de.length}</span></h2><ul class="lin">${de.slice(0,an?999:4).map(x=>`<li><span>${E(x.d)}<br><small>${E(x.v)}</small></span><span class="r"><small>${E(x.f)}<br>${dia(x.s)}</small></span></li>`).join('')}</ul>${de.length>4&&!an?`<button class="mas" data-todas>Ver las ${de.length}</button>`:''}`:''}
  <h2>Notas para Claude</h2>${no.length?`<ul class="lin">${notas(no)}</ul>`:''}<div class="bts" style="margin-top:10px"><button class="b" data-notaA="${a.id}" data-uso="Nueva nota">Escribir nota o foto</button></div>`]},
+adi(){const X=D.adicionales||{items:[],pendientes:[]},t=X.items.reduce((s,x)=>s+x.valor,0),abre=x=>x.act?`act:${x.act}`:'';
+ const fa=(x,e,c)=>{const g=`<span class="n">${E(x.que)}<small class="su ${c}">${e}</small></span><b>${x.valor===undefined?'Sin valor':(x.valor<0?'-':'')+plata(Math.abs(x.valor))}</b>`;return x.act?`<button class="ad" data-ir="act:${x.act}" data-uso="Abrir adicional">${g}</button>`:`<div class="ad">${g}</div>`};
+ return['Adicionales',`${X.pendientes.length?`<h2 class="gr">Falta <span>${X.pendientes.length}</span></h2>${X.pendientes.map(x=>fa(x,E(x.nota||x.estado),'no')).join('')}`:''}
+ ${X.items.length?`<h2 class="gr">En la cuenta <span>${X.items.length}</span></h2>${X.items.map(x=>fa(x,x.pagado?(x.pagado>=x.valor?'Pagado':`Pagado ${plata(x.pagado)}, falta ${plata(x.valor-x.pagado)}`)+` (${E(x.pagos.join(', '))})`:x.valor<0?'Descuento, ya en la cuenta':'Cobrado en la cuenta, sin pago propio',x.pagado?'si':'')).join('')}<div class="tot"><span>Total adicionales</span><span>${plata(t)}</span></div><p class="nota">Copia del Control de pagos del ${dia(X.copia)}. "Sin pago propio": los pagos por avance no dicen qué adicional cubren.</p>`:''}`]},
+lis(){const L=D.clientas;if(!L)return['Lista de las clientas','<p class="nota">Esta obra no tiene lista de las clientas.</p>'];const h=L.items.filter(x=>x.estado=='hecho').length;
+ return['Lista de las clientas',`<p class="nota">${h} de ${L.items.length} hechos. Se marca en la app Listas; lo que marques tú allá entra aquí solo.</p>`+[...new Set(L.items.map(x=>x.grupo))].map(g=>`<h2>${E(g||'Sin grupo')}</h2>`+L.items.filter(x=>x.grupo==g).map(x=>`<div class="p li ${x.estado=='hecho'?'hecho':''}"><span class="ch" role="img" aria-label="${x.estado=='hecho'?'Hecho':x.estado=='cancelado'?'Marcado que no va':'Pendiente'}"><i>${ic('ok')}</i></span>${x.acts.length?`<button class="t" data-ir="act:${x.acts[0]}" data-uso="Abrir de la lista">`:'<div class="t">'}${E(x.que)}${x.estado=='cancelado'?'<small class="f">Marcaste que no va</small>':''}${x.acts.length?'':'<small class="m">Sin actividad en la obra: Claude la enlaza</small>'}${(x.ellas||[]).map(y=>`<small class="m">${E(y)}</small>`).join('')}${(x.notas||[]).map(y=>`<small>${E(y)}</small>`).join('')}${x.acts.length?'</button>':'</div>'}</div>`).join('')).join('')]},
 bus(){return['Buscar',`<input type="search" id="q" placeholder="Actividad, paso o elemento" aria-label="Buscar" autocomplete="off"><div id="res"></div>`]},
 aju(){const f=M.filter(m=>!m.sub).length,u=+ls('obra_ok')||0;return['Ajustes',`<h2>Sincronización</h2><ul class="lin"><li><span>Estado</span><span class="r">${demo?'Prueba, no guarda':S.est=='err'?E(S.msj):S.est=='sin'?'Sin señal':'Bien'}</span></li><li><span>Marcas por subir</span><span class="r">${f}</span></li><li><span>Marcas entrando a la base</span><span class="r">${M.length-f}</span></li><li><span>Última conexión</span><span class="r">${u?cuando(u):'Nunca'}</span></li><li><span>Datos armados</span><span class="r">${B?cuando(B.generado):'-'}</span></li></ul><div class="bts" style="margin:12px 0"><button class="b pri" data-sync>Sincronizar ahora</button></div>
  <h2>Llave</h2><p class="nota">Usa la misma de la Bitácora. Solo pégala si aquí dice que falta o que no sirve.</p><div class="agr"><input type="password" id="llave" aria-label="Llave de GitHub" autocomplete="off"><button class="b" data-llave>Guardar</button></div>
  <h2>Tono</h2><div class="bts"><button class="b" data-tono="">Claro</button><button class="b" data-tono="taupe">Oscuro</button></div><p class="nota" style="margin-top:24px">Obra ${VERSION}</p>`]}};
-const NOM={ini:'inicio',dec:'esperan',cla:'claude',fr:'frente',tal:'taller',obr:'obra',com:'compras',car:'cargue',act:'ficha',bus:'buscar',aju:'ajustes'};
+const NOM={ini:'inicio',dec:'esperan',cla:'claude',fr:'frente',tal:'taller',obr:'obra',com:'compras',car:'cargue',act:'ficha',bus:'buscar',adi:'adicionales',lis:'clientas',aju:'ajustes'};
 
 /* ---------- Navegación: subpágina → pestaña → Inicio → cerrar ---------- */
 let pila=[{v:'ini'}],hist=0,salto=false;const cur=()=>pila[pila.length-1];
@@ -252,6 +268,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if('viaje'in d){const l=D.cargue.filter(v=>v.estado=='subido').map(v=>v.id);await marca('viaje',{});aviso('Llegó a la obra',async()=>{for(const r of l)await marca('cargue',{ref:r,estado:'subido'})})}
  else if(d.agr){const i=$('#nuevo'),q=i.value.trim();if(!q){i.focus();return}i.value='';i.blur();await marca(d.agr,{que:q});aviso('Agregado')}
  else if(d.plano)verPlano(d.plano,0);else if(d.hoja){const[i,n]=d.hoja.split('|');verPlano(i,+n)}else if('cv'in d)cierraVer();
+ else if(d.cual)cambiaObra(d.cual);
  else if('sync'in d){b.textContent='Sincronizando…';await sincronizar();pintar()}
  else if('llave'in d){const v=$('#llave').value.trim();if(!v)return $('#llave').focus();tok=v;await pon('llave',v);etag='';S.est='ok';await sincronizar();pintar();aviso(S.est=='ok'?'Llave guardada':S.msj)}
  else if('luna'in d){const n=document.documentElement.dataset.tema=='taupe'?'':'taupe';document.documentElement.dataset.tema=n;ls('obra_tono',n);tonoBarra()}
@@ -264,7 +281,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.instEv=e;$(
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')sincronizar();else subir()});addEventListener('pagehide',()=>subir());addEventListener('online',()=>sincronizar());
 setInterval(()=>{if(document.visibilityState=='visible')sincronizar()},60000);
 (async()=>{document.documentElement.dataset.tema=ls('obra_tono')||'';tonoBarra();history.replaceState({n:0},'');await abrir();
- if(demo)B=await(await fetch('demo.json')).json();else{B=await lee('vista')||null;M=await lee('marcas')||[]}
+ if(demo)B=await(await fetch('demo.json')).json();else{B=await lee(kv())||null;OBRAS=await lee('obras')||[];M=await lee('marcas')||[]}
  armar();try{const l=JSON.parse(ls('obra_lugar'));if(!demo&&l&&Date.now()-l.t<432e5&&l.pila[0].v=='ini'&&l.pila.every(x=>VI[x.v])&&D)pila=l.pila}catch(e){}
  pintar();await sincronizar();if(!D)pintar();if(!demo&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})})();
 </script></body></html>
