@@ -31,7 +31,7 @@ h2{font-size:17px;margin:22px 0 4px}h2 span{font-weight:400;color:var(--gris)}ma
 .espera small{display:block;font-weight:400;font-size:14px;margin-top:2px;opacity:.85}
 .fr{display:grid;grid-template-columns:14px minmax(0,1fr) auto 18px;gap:10px;align-items:center;width:100%;min-height:52px;padding:8px 0;border-bottom:1px solid var(--linea)}
 .luz{width:14px;height:14px;border-radius:50%}.luz.v{background:var(--ok)}.luz.a{background:#e0a100}.luz.r{background:var(--no)}.luz.g{border:2px solid var(--gris)}
-.fr .n{font-weight:600}.fr small{color:var(--gris);font-size:14px;white-space:nowrap}.fr svg{width:18px;height:18px;color:var(--gris)}
+.fr.sem{grid-template-columns:14px minmax(0,1fr) 18px}.fr.sem .luz{align-self:start;margin-top:5px}.fr.sem em{color:var(--gris)}.fr .n{font-weight:600}.fr small{color:var(--gris);font-size:14px;white-space:nowrap}.fr svg{width:18px;height:18px;color:var(--gris)}
 .ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--gris);margin:4px 0 2px}.ley span{display:flex;gap:6px;align-items:center}.ley .luz{width:10px;height:10px}
 .p{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;border-bottom:1px solid var(--linea);padding:4px 0}
 .p .ch{width:44px;height:48px;display:grid;place-items:center}
@@ -72,7 +72,7 @@ input::placeholder,textarea::placeholder{color:var(--gris);opacity:1}
 </head><body>
 <div id="alSync"></div><header id="cab"></header><div id="inst"></div><main id="m"></main><nav id="nav"></nav><div id="aviso" role="status" hidden></div><div id="velo" hidden></div><div id="ver" hidden></div>
 <script>
-const VERSION='1.2.1',REPO='handeress/Bitacora-datos',demo=/[?&]demo/.test(location.search);
+const VERSION='1.3',REPO='handeress/Bitacora-datos',demo=/[?&]demo/.test(location.search);
 const I={ini:'<path d="M4 11l8-7 8 7v9H4z"/>',tal:'<path d="M3 18l11-11 4 4L7 22H3zM14 7l3-3 4 4-3 3"/>',com:'<path d="M3 4h3l2 11h10l3-8H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/>',car:'<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',obr:'<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8V5h4v3M10 8v5M14 8v5"/>',at:'<path d="M15 5l-7 7 7 7"/>',sg:'<path d="M9 6l6 6-6 6"/>',ok:'<path d="M5 13l4 4L19 7"/>',lup:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',lun:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',aju:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const E=Comun.esc;
@@ -90,7 +90,8 @@ const pon=async(k,v)=>DB&&!demo?tx('readwrite',s=>v===undefined?s.delete(k):s.pu
 /* ---------- Estado ----------
    B: lo último que armó GitHub (obra/vista). M: mis marcas de este aparato. D: B con mis marcas que aún no están en la base. */
 let OBRA='suesca',OBRAS=[];try{OBRA=localStorage.getItem('obra_cual')||'suesca'}catch(e){}const kv=()=>OBRA=='suesca'?'vista':'vista:'+OBRA;   // cada obra guarda su copia en el aparato
-let B=null,M=[],D=null;const S={vista:'inicio',est:'ok',msj:'',ultima:0,dif:{}};window.S=S;
+let B=null,M=[],D=null,SEM=null,semTag='';   // SEM: última revisión diaria (control/semaforo.json)
+const S={vista:'inicio',est:'ok',msj:'',ultima:0,dif:{}};window.S=S;
 let eq='';try{eq=localStorage.getItem('uso_equipo')||localStorage.getItem('obra_equipo')||'';if(!eq){eq='eq-'+Math.random().toString(36).slice(2,8);localStorage.setItem('obra_equipo',eq)}}catch(e){eq='eq-x'}
 const ahoraL=()=>{const d=new Date(Date.now()-5*36e5);return d.toISOString().slice(0,23)};   // hora de Bogotá
 let ult=0;const nid=()=>{let n=Date.now();if(n<=ult)n=ult+1;ult=n;return'm'+n.toString(36)+Math.random().toString(36).slice(2,6)};
@@ -132,7 +133,8 @@ async function subir(){if(demo||!tok||subiendo)return;const nue=M.filter(m=>!m.s
    if((r.status==409||r.status==422)&&i<4){await new Promise(z=>setTimeout(z,1500*(i+1)));continue}if(!r.ok)throw falla(r);
    for(const m of env)m.sub=1;await pon('marcas',M);break}
   bien();setTimeout(traer,25000);setTimeout(traer,50000)}catch(e){mal(e)}finally{subiendo=false}if(S.est!='err'&&M.some(m=>!m.sub))programar()}
-async function traer(){if(demo||!tok||!navigator.onLine)return;try{const x=await api('obra/vista/indice.json',{raw:1});if(x.ok){OBRAS=(await x.json()).obras;await pon('obras',OBRAS)}
+async function traeSem(){try{const r=await api('control/semaforo.json',{raw:1,etag:semTag});if(!r.ok)return;const j=await r.json();semTag=r.headers.get('ETag')||'';if(!j.semaforo)return;SEM=j;await pon('semaforo',j);suave()}catch(e){}}
+async function traer(){if(demo||!tok||!navigator.onLine)return;traeSem();try{const x=await api('obra/vista/indice.json',{raw:1});if(x.ok){OBRAS=(await x.json()).obras;await pon('obras',OBRAS)}
   const r=await api(`obra/vista/${OBRA}.json`,{raw:1,etag});if(r.status==304)return bien();if(!r.ok)throw falla(r);const j=await r.json();etag=r.headers.get('ETag')||'';
   if(j.obra!=OBRA||B&&B.obra==OBRA&&j.generado<B.generado)return bien();B=j;await pon(kv(),B);
   const ya=new Set(B.aplicadas),lim=Date.now()-30*864e5,n=M.length;M=M.filter(m=>!ya.has(m.id)||!m.sub);if(M.length!=n)await pon('marcas',M);armar();bien();suave()}catch(e){mal(e)}}
@@ -166,10 +168,21 @@ function dos(l,g){const si=l.filter(x=>!listo(x.p)&&!freno(x.a,x.p)),no=l.filter
  const s=(t,l)=>l.length?`<h2 class="gr">${t} <span>${l.length}</span></h2>`+[...new Set(l.map(x=>x.a.frente))].map(f=>`<h3 class="fz">${E(f)}</h3>`+l.filter(x=>x.a.frente==f).map(x=>fila(x,g(x))).join('')).join(''):'';return s('Se puede hacer ya',si)+s('Frenado',no)+s('Hecho',he)}
 const agregar=(k,t)=>`<div class="agr"><input type="text" id="nuevo" placeholder="${t}" aria-label="${t}" autocomplete="off"><button class="b" data-agr="${k}">Agregar</button></div>`;
 const notas=l=>l.map(n=>`<li><span>${E(n.texto||'Foto')}${(n.fotos||[]).length?`<br><small>${n.fotos.length} foto${n.fotos.length>1?'s':''}</small>`:''}${n.atendida?`<br><small>Hecho: ${E(n.hecho)}</small>`:''}</span><span class="r"><small>${dia(n.fecha)}<br>${n.atendida?'Atendida':'Para Claude'}</small></span></li>`).join('');
+/* ---------- Semáforo: lo que encontró la revisión diaria de GitHub ---------- */
+const semViejo=()=>Date.now()-new Date(SEM.revisado)>36*36e5,semNom=z=>z=='sistema'?'Sistema':(OBRAS.find(o=>o.id==z)||{}).nombre||(D.obra==z?D.nombre:z),semCuenta=s=>[s.graves&&(s.graves==1?'1 grave':s.graves+' graves'),s.avisos&&(s.avisos==1?'1 aviso':s.avisos+' avisos')].filter(Boolean).join(' y ')||'sin avisos';
+const semLuz=s=>semViejo()?'g':{rojo:'r',amarillo:'a',verde:'v'}[s.color]||'g';
+const semZonas=()=>Object.entries(SEM.semaforo).sort((x,y)=>(y[0]==OBRA)-(x[0]==OBRA));
+const semFila=()=>{if(!SEM)return'';const Z=semZonas(),o=['rojo','amarillo','verde'],p=Z.map(z=>z[1]).sort((x,y)=>o.indexOf(x.color)-o.indexOf(y.color))[0];
+ return`<button class="fr sem" data-ir="sem" data-uso="Abrir semáforo"><i class="luz ${semLuz(p)}"></i><span class="n">Semáforo<em>${semViejo()?`Sin revisar desde el ${E(cuando(SEM.revisado))}`:Z.map(([z,s])=>`${E(semNom(z))}: ${semCuenta(s)}`).join('<br>')}</em></span>${ic('sg')}</button>`};
+const semItem=([z,q,m],g)=>{m=m.replace(/^por revisar: (objetado: )?/,'');const mia=z==OBRA,[el,t]=(mia&&Object.entries(D.planos).map(([e,l])=>[e,l.find(t=>t.id==q)]).find(x=>x[1]))||[],a=mia&&D.actividades.find(a=>a.id==q),n=t?`${D.elementos[el]||''}${D.elementos[el]?': ':''}${t.titulo} ${t.version}`:a?a.nombre:q;
+ const h=`<span class="n">${E(n)}<small class="${g?'su no':''}">${E(m)}</small></span>`;return t?`<button class="ad" data-plano="${E(t.id)}" data-uso="Abrir plano">${h}</button>`:a?`<button class="ad" data-ir="act:${E(a.id)}" data-uso="Abrir del semáforo">${h}</button>`:`<div class="ad">${h}</div>`};
 const VI={
+sem(){if(!SEM)return['Semáforo','<p class="nota">Todavía no ha llegado la revisión.</p>'];
+ return['Semáforo',`<p class="nota">Corre solo todos los días. Última revisión: ${E(cuando(SEM.revisado))}</p>${semViejo()?'<p class="ej">La revisión no ha corrido en más de un día. Dile a Claude: "revisa el sistema".</p>':''}<div class="ley"><span><i class="luz r"></i>Algo grave</span><span><i class="luz a"></i>Hay avisos</span><span><i class="luz v"></i>Todo cuadra</span></div>
+ ${semZonas().map(([z,s])=>{const G=SEM.graves.filter(x=>x[0]==z),A=SEM.avisos.filter(x=>x[0]==z);return`<h2 class="gr" style="display:flex;gap:10px;align-items:center"><i class="luz ${semLuz(s)}"></i>${E(semNom(z))} <span>${semCuenta(s)}</span></h2>${G.map(x=>semItem(x,1)).join('')}${A.map(x=>semItem(x)).join('')}`}).join('')}`]},
 ini(){const n=esperan(),fr=[...new Set(D.actividades.map(a=>a.frente))],r=n.filter(x=>x.p.estado=='por revisar').length,d=debe(),o={r:0,a:1,v:2,g:3},L=fr.map(f=>[f,luz(D.actividades.filter(a=>a.frente==f))]).sort((x,y)=>o[x[1][0]]-o[y[1][0]]);
  const q=n.length-r;return[D.nombre,`${OBRAS.length>1?`<div class="obs" role="group" aria-label="Escoger obra">${OBRAS.map(o=>`<button class="${o.id==OBRA?'on':''}" data-cual="${E(o.id)}" aria-label="Escoger obra" aria-pressed="${o.id==OBRA}">${E(o.nombre)}</button>`).join('')}</div>`:''}${n.length?`<button class="espera" data-ir="dec">${n.length==1?'1 cosa te espera':n.length+' cosas te esperan'}<small>${[r&&(r==1?'1 propuesta mía por aprobar':r+' propuestas mías por aprobar'),q&&(q==1?'1 dato que solo tienes tú':q+' datos que solo tienes tú')].filter(Boolean).join(', ')}</small></button>`:''}
- <button class="fr" style="grid-template-columns:minmax(0,1fr) auto 18px" data-ir="cla"><span class="n">Claude debe</span><small>${d.length} cosas</small>${ic('sg')}</button>
+ ${semFila()}<button class="fr" style="grid-template-columns:minmax(0,1fr) auto 18px" data-ir="cla"><span class="n">Claude debe</span><small>${d.length} cosas</small>${ic('sg')}</button>
  ${D.adicionales?`<button class="fr" style="grid-template-columns:minmax(0,1fr) auto 18px" data-ir="adi"><span class="n">Adicionales${D.adicionales.pendientes.length?`<em>${D.adicionales.pendientes.length} sin valor</em>`:''}</span><small>${plata(D.adicionales.items.reduce((s,x)=>s+x.valor,0))}</small>${ic('sg')}</button>`:''}
  ${D.clientas?`<button class="fr" style="grid-template-columns:minmax(0,1fr) auto 18px" data-ir="lis"><span class="n">Lista de las clientas</span><small>${D.clientas.items.filter(x=>x.estado=='hecho').length} de ${D.clientas.items.length}</small>${ic('sg')}</button>`:''}
  <h2>Frentes de la obra</h2><div class="ley"><span><i class="luz r"></i>Todo frenado</span><span><i class="luz a"></i>Algo frenado</span><span><i class="luz v"></i>Nada frenado</span></div><p class="nota">El número es lo que ya se puede hacer.</p>
@@ -203,7 +216,7 @@ bus(){return['Buscar',`<input type="search" id="q" placeholder="Actividad, paso 
 aju(){const f=M.filter(m=>!m.sub).length,u=+ls('obra_ok')||0;return['Ajustes',`<h2>Sincronización</h2><ul class="lin"><li><span>Estado</span><span class="r">${demo?'Prueba, no guarda':S.est=='err'?E(S.msj):S.est=='sin'?'Sin señal':'Bien'}</span></li><li><span>Marcas por subir</span><span class="r">${f}</span></li><li><span>Marcas entrando a la base</span><span class="r">${M.length-f}</span></li><li><span>Última conexión</span><span class="r">${u?cuando(u):'Nunca'}</span></li><li><span>Datos armados</span><span class="r">${B?cuando(B.generado):'-'}</span></li></ul><div class="bts" style="margin:12px 0"><button class="b pri" data-sync>Sincronizar ahora</button></div>
  <h2>Llave</h2><p class="nota">Usa la misma de la Bitácora. Solo pégala si aquí dice que falta o que no sirve.</p><div class="agr"><input type="password" id="llave" aria-label="Llave de GitHub" autocomplete="off"><button class="b" data-llave>Guardar</button></div>
  <h2>Tono</h2><div class="bts"><button class="b" data-tono="">Claro</button><button class="b" data-tono="taupe">Oscuro</button></div><p class="nota" style="margin-top:24px">Obra ${VERSION}</p>`]}};
-const NOM={ini:'inicio',dec:'esperan',cla:'claude',fr:'frente',tal:'taller',obr:'obra',com:'compras',car:'cargue',act:'ficha',bus:'buscar',adi:'adicionales',lis:'clientas',aju:'ajustes'};
+const NOM={ini:'inicio',dec:'esperan',cla:'claude',fr:'frente',tal:'taller',obr:'obra',com:'compras',car:'cargue',act:'ficha',bus:'buscar',adi:'adicionales',lis:'clientas',aju:'ajustes',sem:'semaforo'};
 
 /* ---------- Navegación: subpágina → pestaña → Inicio → cerrar ---------- */
 let pila=[{v:'ini'}],hist=0,salto=false;const cur=()=>pila[pila.length-1];
@@ -282,7 +295,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.instEv=e;$(
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')sincronizar();else subir()});addEventListener('pagehide',()=>subir());addEventListener('online',()=>sincronizar());
 setInterval(()=>{if(document.visibilityState=='visible')sincronizar()},60000);
 (async()=>{document.documentElement.dataset.tema=ls('obra_tono')||'';tonoBarra();history.replaceState({n:0},'');await abrir();
- if(demo)B=await(await fetch('demo.json')).json();else{B=await lee(kv())||null;OBRAS=await lee('obras')||[];M=await lee('marcas')||[]}
+ if(demo){B=await(await fetch('demo.json')).json();SEM=B.semaforo;SEM.revisado=new Date().toISOString()}else{SEM=await lee('semaforo')||null;B=await lee(kv())||null;OBRAS=await lee('obras')||[];M=await lee('marcas')||[]}
  armar();try{const l=JSON.parse(ls('obra_lugar'));if(!demo&&l&&Date.now()-l.t<432e5&&l.pila[0].v=='ini'&&l.pila.every(x=>VI[x.v])&&D)pila=l.pila}catch(e){}
  pintar();await sincronizar();if(!D)pintar();if(!demo&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})})();
 </script></body></html>
