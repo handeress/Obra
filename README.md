@@ -12,4 +12,4 @@ App para llevar las obras de Andrés: qué se puede hacer ya, qué está frenado
 ## Versiones
 - 1.0 (27/12/2026): primera versión.
 - 1.1 (27/12/2026): botón de modo oscuro (colores de Listas) y botón para pedir cambios (`solicitudes.js`, copia de `herramientas/solicitudes.js`).
-- 1.2 (28/12/2026): Adicionales (valor, si está en la cuenta y qué pago lo cubre; copia del Control), lista de las clientas con lo que marcaron y comentaron, y escoger la obra cuando haya más de una. Lo que Andrés marca en Listas y Aprobaciones entra solo a la base. `comun.js` y registro de uso con tiempo activo.
+- 1.2.1 (28/12/2026): Adicionales (sin valor, sin cobrar, cobrado y pagado, con lo que falta; copia del Control), lista de las clientas con lo que marcaron y comentaron, y escoger la obra cuando haya más de una. Lo que Andrés marca en Listas y Aprobaciones entra solo a la base. `comun.js` y registro de uso con tiempo activo.

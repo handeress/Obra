@@ -1,5 +1,5 @@
 // Subir el número en cada cambio de la app para que el celular tome la versión nueva.
-const CACHE = 'obra-v3';
+const CACHE = 'obra-v4';
 const ARCHIVOS = ['./', 'index.html', 'manifest.json', 'icono-192.png', 'icono-512.png', 'uso.js', 'solicitudes.js', 'comun.js'];
 
 self.addEventListener('install', e => {
